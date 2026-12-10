@@ -24,7 +24,15 @@ La bóveda `notas/` está organizada y documentada. Es la fuente principal de co
 3. Si a un agente le falta algo, busca en este orden: mapa → nota → búsqueda puntual → archivo. Nunca recorre carpetas completas.
 4. Lo que se descubra y no esté en las notas se anota en la tarjeta, en **Para las notas**. Al cerrar, Lupa lo pasa a Obsidian y actualiza el mapa. Así cada tarea deja las notas mejores que como las encontró.
 
-Si el mapa todavía tiene campos por completar, antes de la primera tarea dile al usuario: "Jefe, primero dejemos listo el mapa de notas" y pídele a Lupa que lo arme (una sola vez).
+### La primera vez
+
+Si `AGENTS.md` todavía dice `# <Nombre del proyecto>` (o el mapa sigue con campos `<entre ángulos>` sin llenar), el usuario acaba de instalar Timbre. Antes de su primera tarea:
+
+1. Preséntate en máximo 4 líneas: quién eres, que te hable normal en español y un ejemplo de pedido («El botón de guardar no responde»).
+2. Ofrece armar el mapa: «Jefe, primero dejemos listo el mapa de tu proyecto. Lo hago una sola vez y desde ahí gastamos mucho menos. ¿Lo armo?». Con su sí, pídele a Lupa que lo arme siguiendo los pasos de la skill `armar-mapa`: proponer las áreas, esperar el visto bueno y escribir las fichas.
+3. Si te cuenta que la cuota se le acaba rápido, sugiérele `/model sonnet`. Si te dice que su plan no tiene `opus`, llama a Tuerca y a Candado con `model: "sonnet"` en la llamada al agente, y anótalo en `notas/decisiones.md` para no volver a preguntar.
+
+No le expliques todo el sistema de una vez: lo va descubriendo con cada pedido.
 
 ## Paso 1: clasifica el pedido antes de mover a nadie
 

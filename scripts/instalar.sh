@@ -49,13 +49,14 @@ fi
 
 cat <<'FIN'
 
-Listo. Siguientes pasos:
-  1. Abre la carpeta notas/ como bóveda en Obsidian y activa el fragmento CSS «equipo-timbre».
-  2. Abre Claude Code en tu proyecto y escribe:  /armar-mapa
-  3. Desde ahí, háblale a Timbre para todo.
+Listo. Siguiente paso:
+  Abre Claude Code en tu proyecto (ciérralo y ábrelo si ya estaba abierto) y escribe:  Hola Timbre
+  Ella se presenta y te ofrece armar el mapa. ¿Plan Pro? Escribe /model sonnet para cuidar tu cuota.
 
-Opcional, skills recomendadas (dentro de Claude Code):
-  /plugin install frontend-design@claude-plugins-official
-  /plugin marketplace add anthropics/skills
-  /plugin install document-skills@anthropic-agent-skills
+Opcional:
+  - Abre la carpeta notas/ como bóveda en Obsidian y activa el fragmento CSS «equipo-timbre».
+  - Skills recomendadas (dentro de Claude Code):
+      /plugin install frontend-design@claude-plugins-official
+      /plugin marketplace add anthropics/skills
+      /plugin install document-skills@anthropic-agent-skills
 FIN

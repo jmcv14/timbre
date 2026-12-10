@@ -6,6 +6,22 @@ Está hecho para gastar pocos tokens, no repetir preguntas y no perder decisione
 
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE) · [Cómo contribuir](CONTRIBUTING.md) · [English summary](README.en.md)
 
+## Empieza en 1 minuto
+
+Abre Claude Code en la carpeta de tu proyecto y escribe estos tres comandos, uno por uno:
+
+```text
+/plugin marketplace add jmcv14/timbre
+/plugin install timbre@timbre
+/timbre:instalar
+```
+
+Luego **cierra Claude Code, ábrelo otra vez en la misma carpeta y escribe «Hola Timbre»**. Ella se presenta y te ofrece armar el mapa de tu proyecto (se hace una sola vez). Desde ahí le pides todo en español normal.
+
+> **¿Tienes el plan Pro?** Timbre viene configurada con `opus` y esfuerzo alto, que piensa mejor pero gasta más. Si sientes que la cuota se va rápido, escribe `/model sonnet`: sigue funcionando bien y gasta menos.
+
+¿Algo no funcionó? Mira [Preguntas frecuentes](guias/preguntas-frecuentes.md) o [abre un reporte](https://github.com/jmcv14/timbre/issues/new/choose).
+
 ---
 
 ## ¿Qué problema resuelve?
@@ -98,7 +114,8 @@ Todo se cambia en una línea.
 ## Requisitos
 
 - **[Claude Code](https://code.claude.com)** reciente. `omitClaudeMd` en los agentes necesita la versión 2.1.271 o posterior.
-- Un plan con acceso a `opus`, `sonnet` y `haiku`. Si no lo tienes, cambia el `model:` de cada agente.
+  Para ver tu versión escribe `claude --version` en la terminal; para actualizar, `claude update`.
+- Un plan de Claude con Claude Code (Pro o Max). Con Pro, usa `/model sonnet` para cuidar la cuota. Si tu plan no incluye `opus`, díselo a Timbre: llamará a Tuerca y Candado con `sonnet`.
 - **[Obsidian](https://obsidian.md)** (opcional pero recomendado) para ver las notas y las tarjetas con colores.
 
 ## Instalación
@@ -111,14 +128,12 @@ Dentro de Claude Code, en tu proyecto:
 /plugin marketplace add jmcv14/timbre
 /plugin install timbre@timbre
 /timbre:instalar
-/timbre:armar-mapa
 ```
 
 - Los dos primeros comandos agregan este repositorio como catálogo e instalan los 11 agentes y las skills.
 - `/timbre:instalar` copia a tu proyecto las plantillas de Timbre, el mapa y la bóveda, **sin pisar nada que ya exista**.
-- `/timbre:armar-mapa` recorre tu proyecto una sola vez y llena el mapa (te pregunta antes de escribir).
 
-Reinicia Claude Code (o escribe `/clear`) para que cargue a Timbre.
+Después **cierra Claude Code y ábrelo otra vez** en la misma carpeta para que cargue a Timbre, y escribe «Hola Timbre». Ella te ofrece armar el mapa del proyecto. Si prefieres hacerlo directo, escribe `/timbre:armar-mapa`: recorre tu proyecto una sola vez y te pregunta antes de escribir.
 
 ### Opción B · copiando archivos (sin plugin)
 
@@ -134,7 +149,7 @@ git clone https://github.com/jmcv14/timbre.git
 powershell -ExecutionPolicy Bypass -File timbre\scripts\instalar.ps1 -Destino "C:\ruta\a\tu\proyecto"
 ```
 
-El script copia los agentes a `.claude/agents/` y las skills a `.claude/skills/` (sin el prefijo `timbre:`), junto con las plantillas. Luego, en Claude Code: `/armar-mapa`.
+El script copia los agentes a `.claude/agents/` y las skills a `.claude/skills/` (sin el prefijo `timbre:`), junto con las plantillas. Luego abre Claude Code en tu proyecto y escribe «Hola Timbre» (o `/armar-mapa` para armar el mapa directo).
 
 ### Skills recomendadas (opcional, 2 minutos)
 
@@ -150,11 +165,11 @@ Los agentes las usan solo si están instaladas. Detalles, extras y qué agente u
 
 ## Tus primeros 10 minutos
 
-1. Instala (opción A o B).
-2. Corre `/timbre:armar-mapa`. Timbre te propone las áreas de tu proyecto (por ejemplo «Cuenta y sesión», «Pagos», «Búsqueda»): confírmalas.
-3. Abre `notas/` como bóveda en Obsidian y activa el fragmento CSS `equipo-timbre` (Ajustes › Apariencia › Fragmentos CSS).
-4. Escribe en `notas/decisiones.md` 3 a 5 reglas que ya tengas claras («los precios van sin decimales», «nunca mostramos el correo de otro usuario»…).
-5. Pídele algo a Timbre. Por ejemplo: «El botón de guardar del perfil no hace nada». Te dirá qué nivel eligió y quién trabaja.
+1. Instala (opción A o B), cierra y vuelve a abrir Claude Code.
+2. Escribe «Hola Timbre» y acepta armar el mapa. Te propone las áreas de tu proyecto (por ejemplo «Cuenta y sesión», «Pagos», «Búsqueda»): confírmalas.
+3. Dile 3 a 5 reglas que ya tengas claras: «Anota esta regla: los precios van sin decimales». Quedan en `notas/decisiones.md`.
+4. Pídele algo de verdad. Por ejemplo: «El botón de guardar del perfil no hace nada». Te dirá qué nivel eligió y quién trabaja.
+5. Opcional: abre `notas/` como bóveda en Obsidian y activa el fragmento CSS `equipo-timbre` (Ajustes › Apariencia › Fragmentos CSS) para ver las tarjetas con colores.
 
 ## Cómo hablarle a Timbre
 

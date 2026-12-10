@@ -37,13 +37,14 @@ Destino: la carpeta que te pasen como argumento o, si no hay argumento, la carpe
    - Si ya existe, no lo reemplaces: agrega al final solo las líneas que falten, `@AGENTS.md` y `@.claude/equipo.md`, cada una en su propia línea.
 4. **Si `AGENTS.md` ya existía:** no lo toques. Dile al usuario que su `AGENTS.md` actual se queda como está y que la plantilla de referencia quedó en `<carpeta base>/../../plantilla/AGENTS.md`. Ofrécele fusionarlas después, con su visto bueno.
 5. **Si `.claude/settings.json` ya existía:** no lo toques. Cuéntale que Timbre funciona mejor con `"model": "opus"` y `"effortLevel": "high"`, y que esas dos claves las puede agregar él.
-6. **Resume en español simple:**
-   - qué se copió y qué ya existía;
-   - que abra `notas/` como bóveda en Obsidian;
-   - que active el fragmento CSS `equipo-timbre` (Ajustes › Apariencia › Fragmentos CSS);
-   - que reinicie Claude Code (o escriba `/clear`) para que cargue a Timbre;
-   - que el siguiente paso es `/timbre:armar-mapa`;
-   - las **skills recomendadas** (opcionales), con sus comandos:
+6. **Resume en español simple y corto.** Lo importante primero:
+   - en una línea, qué se copió y qué ya existía (sin listar archivo por archivo);
+   - **el siguiente paso, destacado:** «Cierra Claude Code, ábrelo otra vez en esta carpeta y escribe: Hola Timbre». Ella se presenta y ofrece armar el mapa;
+   - si tiene el plan Pro: `/model sonnet` para cuidar la cuota.
+
+   Después, en una sección «Opcional»:
+   - abrir `notas/` como bóveda en Obsidian y activar el fragmento CSS `equipo-timbre` (Ajustes › Apariencia › Fragmentos CSS);
+   - las **skills recomendadas**, con sus comandos:
 
      ```text
      /plugin install frontend-design@claude-plugins-official

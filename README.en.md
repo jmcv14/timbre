@@ -27,8 +27,9 @@ Everything (agents, docs and messages) is **in Spanish**, aimed at the Spanish-s
 /plugin marketplace add jmcv14/timbre
 /plugin install timbre@timbre
 /timbre:instalar
-/timbre:armar-mapa
 ```
+
+Then close Claude Code, open it again in the same folder and type «Hola Timbre». She introduces herself and offers to build your project map (done once). On the Pro plan, `/model sonnet` keeps your usage lower.
 
 There is also a manual install with no plugin: `scripts/instalar.sh` or `scripts/instalar.ps1`.
 

@@ -4,6 +4,14 @@ Formato: lo más reciente arriba. Cada versión dice qué cambió para quien usa
 
 ## Sin publicar
 
+## 1.2.0 · más fácil de empezar
+
+- «Empieza en 1 minuto» al inicio del README: tres comandos, cerrar y abrir Claude Code, y escribir «Hola Timbre».
+- La primera vez, Timbre se presenta en pocas líneas y ofrece armar el mapa. Ya no hace falta saber de `/timbre:armar-mapa`.
+- `/timbre:instalar` y los scripts terminan con un solo paso claro; Obsidian y las skills quedan como opcionales.
+- Consejos para el plan Pro (`/model sonnet`) y para planes sin `opus` (Timbre llama a Tuerca y Candado con `sonnet`).
+- Preguntas frecuentes: nueva sección «Si algo falla al instalar».
+
 ## 1.1.1 · Fable lo decide el usuario
 
 - Fable lo decide el usuario: Timbre lo recomienda para conceptos visuales y solo lo usa con su visto bueno. Pixelito implementa siempre en `sonnet`.
