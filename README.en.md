@@ -23,7 +23,7 @@ Everything (agents, docs and messages) is **in Spanish**, aimed at the Spanish-s
 ## Install
 
 ```text
-/plugin marketplace add TU_USUARIO/timbre
+/plugin marketplace add jmcv14/timbre
 /plugin install timbre@timbre
 /timbre:instalar
 /timbre:armar-mapa

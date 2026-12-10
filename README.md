@@ -96,7 +96,7 @@ Los modelos se asignan por costo y dificultad: `opus` solo donde un error sale c
 Dentro de Claude Code, en tu proyecto:
 
 ```text
-/plugin marketplace add TU_USUARIO/timbre
+/plugin marketplace add jmcv14/timbre
 /plugin install timbre@timbre
 /timbre:instalar
 /timbre:armar-mapa
@@ -111,14 +111,14 @@ Reinicia Claude Code (o escribe `/clear`) para que cargue a Timbre.
 ### Opción B · copiando archivos (sin plugin)
 
 ```bash
-git clone https://github.com/TU_USUARIO/timbre.git
+git clone https://github.com/jmcv14/timbre.git
 bash timbre/scripts/instalar.sh /ruta/a/tu/proyecto
 ```
 
 En Windows:
 
 ```powershell
-git clone https://github.com/TU_USUARIO/timbre.git
+git clone https://github.com/jmcv14/timbre.git
 powershell -ExecutionPolicy Bypass -File timbre\scripts\instalar.ps1 -Destino "C:\ruta\a\tu\proyecto"
 ```
 
