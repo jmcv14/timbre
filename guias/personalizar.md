@@ -5,7 +5,7 @@
 Cada agente tiene en su encabezado:
 
 ```yaml
-model: sonnet        # sonnet, opus, haiku, inherit o un id completo
+model: sonnet        # sonnet, opus, haiku, fable, inherit o un id completo
 effort: medium       # low, medium, high, xhigh, max
 maxTurns: 25         # tope de turnos para que nadie se quede dando vueltas
 omitClaudeMd: true   # no carga tu CLAUDE.md: Timbre le pasa lo que necesita
@@ -13,6 +13,7 @@ omitClaudeMd: true   # no carga tu CLAUDE.md: Timbre le pasa lo que necesita
 
 - **Ahorrar más:** pasa Tuerca y Candado de `opus` a `sonnet` si tus tareas son simples.
 - **Más calidad en una especialidad:** sube su `effort` a `high`, no su modelo.
+- **Diseño con Fable:** Pincelina usa `sonnet` y Timbre le pasa `model: "fable"` solo para conceptos visuales (regla en «Diseño con Fable» de `.claude/equipo.md`). Si tu plan no incluye Fable, borra esa sección y deja a Pincelina en `sonnet`, o pásala a `opus` para los conceptos.
 - **Si un agente se queda sin turnos seguido:** súbele `maxTurns` o revisa que el mapa le esté dando bien las rutas.
 - **Timbre:** su modelo y su esfuerzo se definen en `.claude/settings.json` (`"model"` y `"effortLevel"`). En días de cosas pequeñas usa `/effort medium` sin tocar el archivo.
 

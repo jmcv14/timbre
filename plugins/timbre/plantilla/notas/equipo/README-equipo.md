@@ -52,7 +52,7 @@ Timbre te dice qué nivel eligió. Si crees que es otro, díselo: «Hazlo como n
 |---|---|---|---|
 | Timbre | `recepcion` | Recepción y coordinación (sesión principal) | el más capaz · high |
 | Lupa | `analista-funcional` | Requisitos, criterios, notas y mapa | sonnet · medium |
-| Pincelina | `ux-ui` | Flujos, pantallas y estados | sonnet · medium |
+| Pincelina | `ux-ui` | Flujos, pantallas y estados | sonnet · medium (fable para conceptos visuales) |
 | Pixelito | `frontend` | App y panel web | sonnet · medium |
 | Tuerca | `backend` | API y lógica de negocio | opus · medium |
 | Baúl | `bbdd` | Esquema, migraciones y consultas | sonnet · medium |

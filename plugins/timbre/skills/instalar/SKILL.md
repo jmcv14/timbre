@@ -42,7 +42,16 @@ Destino: la carpeta que te pasen como argumento o, si no hay argumento, la carpe
    - que abra `notas/` como bóveda en Obsidian;
    - que active el fragmento CSS `equipo-timbre` (Ajustes › Apariencia › Fragmentos CSS);
    - que reinicie Claude Code (o escriba `/clear`) para que cargue a Timbre;
-   - que el siguiente paso es `/timbre:armar-mapa`.
+   - que el siguiente paso es `/timbre:armar-mapa`;
+   - las **skills recomendadas** (opcionales), con sus comandos:
+
+     ```text
+     /plugin install frontend-design@claude-plugins-official
+     /plugin marketplace add anthropics/skills
+     /plugin install document-skills@anthropic-agent-skills
+     ```
+
+     Detalles en la guía `guias/skills-recomendadas.md` del repositorio de Timbre.
 
 ## Reglas
 

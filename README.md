@@ -70,7 +70,7 @@ flowchart LR
 |---|---|---|---|
 | 🛎️ **Timbre** | `recepcion` | Recepción: clasifica, arma paquetes, coordina, resume | el más capaz · high (tu sesión) |
 | 🔍 **Lupa** | `analista-funcional` | Requisitos, criterios de aceptación, huecos de análisis; mantiene notas y mapa | sonnet · medium · 12 |
-| 🎨 **Pincelina** | `ux-ui` | Flujos, pantallas y estados antes de programar; revisa que se vea como se definió | sonnet · medium · 12 |
+| 🎨 **Pincelina** | `ux-ui` | Flujos, pantallas y estados antes de programar; revisa que se vea como se definió | sonnet · medium · 12 (**fable** para conceptos visuales) |
 | 📱 **Pixelito** | `frontend` | Pantallas, componentes, navegación, estado del cliente | sonnet · medium · 25 |
 | 🔩 **Tuerca** | `backend` | API, servicios, validaciones, reglas de negocio, integraciones | opus · medium · 25 |
 | 🗄️ **Baúl** | `bbdd` | Esquema, migraciones, índices, consultas | sonnet · medium · 15 |
@@ -81,7 +81,18 @@ flowchart LR
 | 🎬 **Claqueta** | `videos` | Guiones, storyboards, textos en pantalla | haiku · medium · 8 |
 | ✒️ **Plumita** | `copywriter` | Textos de tiendas de apps, redes, correos, notificaciones | sonnet · medium · 8 |
 
-Los modelos se asignan por costo y dificultad: `opus` solo donde un error sale caro (backend y seguridad), `haiku` donde el trabajo es más mecánico (servidores y guiones) y `sonnet` para el resto. Todo se cambia en una línea.
+Los modelos se asignan por costo y dificultad:
+- `opus` solo donde un error sale caro: backend y seguridad;
+- `haiku` donde el trabajo es más mecánico: servidores y guiones;
+- `sonnet` para el resto.
+
+Todo se cambia en una línea.
+
+**Diseño con Fable.** Fable es el modelo más capaz de Anthropic y el que mejor resuelve un concepto visual. Cuesta el doble que `opus` y unas cuatro veces `sonnet`, así que Pincelina no lo usa siempre:
+- trabaja en `sonnet` para revisar lo implementado, definir estados y hacer ajustes;
+- cuando pides **propuestas de diseño, una pantalla nueva con peso visual, un rediseño, una identidad o una landing**, Timbre la llama con `fable` solo para esa tarea, y ella te entrega 2 o 3 direcciones distintas con su recomendación;
+- también puedes pedirlo directo: «hazlo con Fable»;
+- la implementación sigue en `sonnet` con Pixelito.
 
 ## Requisitos
 
@@ -123,6 +134,18 @@ powershell -ExecutionPolicy Bypass -File timbre\scripts\instalar.ps1 -Destino "C
 ```
 
 El script copia los agentes a `.claude/agents/` y las skills a `.claude/skills/` (sin el prefijo `timbre:`), junto con las plantillas. Luego, en Claude Code: `/armar-mapa`.
+
+### Skills recomendadas (opcional, 2 minutos)
+
+Algunos agentes rinden mejor con skills oficiales de Anthropic: diseño de interfaces, y documentos Word, PDF, PowerPoint y Excel. No vienen copiadas aquí porque no son nuestras, pero se instalan desde su catálogo oficial:
+
+```text
+/plugin install frontend-design@claude-plugins-official
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+```
+
+Los agentes las usan solo si están instaladas. Detalles, extras y qué agente usa cada una: [guias/skills-recomendadas.md](guias/skills-recomendadas.md).
 
 ## Tus primeros 10 minutos
 
@@ -220,6 +243,7 @@ tu-proyecto/
 
 - [Cómo funciona por dentro](guias/como-funciona.md): niveles, paquete de contexto, tarjeta, mensajes y cierre.
 - [Personalizar](guias/personalizar.md): modelos, nombres, idioma, límites y stack.
+- [Skills recomendadas](guias/skills-recomendadas.md): diseño, documentos y extras oficiales, con sus comandos.
 - [Crear un agente](guias/crear-un-agente.md): la anatomía de un agente, paso a paso.
 - [Preguntas frecuentes](guias/preguntas-frecuentes.md).
 - [Ejemplo completo de una tarea de nivel 2](ejemplos/tarjeta-nivel-2.md).

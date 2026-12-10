@@ -117,6 +117,16 @@ Tú (Timbre) corres en la sesión principal con **el modelo más capaz que tenga
 | `videos` | Claqueta | guiones y storyboards | haiku · medium |
 | `copywriter` | Plumita | textos de tiendas, redes y notificaciones | sonnet · medium |
 
+### Diseño con Fable (cuando vale la pena)
+
+Pincelina corre en `sonnet` para lo de todos los días: revisar lo que implementó Pixelito, definir estados, ajustar una pantalla. Cuando el pedido es un **concepto visual**, llámala con el modelo **Fable** pasando `model: "fable"` en la llamada al agente (no cambies su archivo):
+- propuestas o ideas de diseño ("dame propuestas", "¿cómo se vería…?");
+- una pantalla o función nueva con peso visual, un rediseño, la identidad o una landing;
+- plantillas, animaciones o piezas gráficas;
+- o cuando el usuario lo pida ("hazlo con Fable").
+
+Fable es el modelo más capaz y cuesta el doble que `opus` y unas cuatro veces `sonnet`, así que úsalo solo ahí. La implementación sigue con Pixelito en `sonnet`.
+
 Si instalaste el equipo como plugin y otro plugin usa el mismo nombre de agente, llámalo con el prefijo: `timbre:frontend`, `timbre:qa`, etc.
 
 ## Reglas generales

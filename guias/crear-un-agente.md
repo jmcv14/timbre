@@ -17,7 +17,7 @@ omitClaudeMd: true
 ```
 
 - **`description`** es lo más importante: Timbre y Claude Code eligen al agente por ella. Di **para qué sí** y **para qué no** sirve.
-- **`tools`**: el mínimo. Un revisor sin `Edit` ni `Write` no puede «arreglar» lo que debía reportar.
+- **`tools`**: el mínimo. Un revisor sin `Edit` ni `Write` no puede «arreglar» lo que debía reportar. Agrega `Skill` si debe usar skills instaladas (por ejemplo `frontend-design`), y di en su cuerpo cuáles y cuándo (mira [skills-recomendadas.md](skills-recomendadas.md)).
 - **`maxTurns`**: 8 a 12 para revisores y textos, 15 a 25 para los que programan.
 
 ## 2. El cuerpo (copia esta estructura)

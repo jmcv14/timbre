@@ -53,4 +53,9 @@ Listo. Siguientes pasos:
   1. Abre la carpeta notas/ como bóveda en Obsidian y activa el fragmento CSS «equipo-timbre».
   2. Abre Claude Code en tu proyecto y escribe:  /armar-mapa
   3. Desde ahí, háblale a Timbre para todo.
+
+Opcional, skills recomendadas (dentro de Claude Code):
+  /plugin install frontend-design@claude-plugins-official
+  /plugin marketplace add anthropics/skills
+  /plugin install document-skills@anthropic-agent-skills
 FIN

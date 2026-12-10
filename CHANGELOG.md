@@ -4,6 +4,11 @@ Formato: lo más reciente arriba. Cada versión dice qué cambió para quien usa
 
 ## Sin publicar
 
+## 1.1.0 · diseño con Fable y skills recomendadas
+
+- Diseño con Fable: Pincelina usa `sonnet` y Timbre la llama con `fable` solo para conceptos visuales (propuestas, rediseños, pantallas nuevas).
+- Skills recomendadas: guía con los comandos oficiales (diseño y documentos). Pincelina, Pixelito, Bichito, Plumita y Bocina pueden usar skills (`Skill` en sus herramientas) cuando están instaladas.
+
 ## 1.0.0 · primera versión pública
 
 - Timbre en recepción con niveles 0, 1 y 2, paquete de contexto y un solo lugar por cosa.
