@@ -1,0 +1,11 @@
+{
+  "name": "timbre",
+  "owner": { "name": "Comunidad Timbre" },
+  "plugins": [
+    {
+      "name": "timbre",
+      "source": "./plugins/timbre",
+      "description": "Equipo de agentes en español para Claude Code: Timbre en recepción y 11 especialistas, con notas en Obsidian y ahorro de tokens."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Cambios
+
+Formato: lo más reciente arriba. Cada versión dice qué cambió para quien usa Timbre.
+
+## Sin publicar
+
+## 1.0.0 · primera versión pública
+
+- Timbre en recepción con niveles 0, 1 y 2, paquete de contexto y un solo lugar por cosa.
+- 11 agentes: Lupa (requisitos), Pincelina (UX), Pixelito (frontend), Tuerca (backend), Baúl (base de datos), Enchufe (servidores), Candado (seguridad), Bichito (QA), Bocina (marketing), Claqueta (videos) y Plumita (textos).
+- Skills: `instalar`, `armar-mapa`, `nueva-tarea`, `cerrar-tarea` y `revisar-equipo`.
+- Plantillas:
+  - `CLAUDE.md`, `AGENTS.md` (≤ 18 KB) y un mapa por fichas (`docs/mapa/`);
+  - una bóveda de Obsidian con decisiones, pendientes, el mapa del equipo y la tarjeta;
+  - los colores por agente;
+  - la Sala del equipo.
+- Instalación como plugin o con los scripts `instalar.sh` e `instalar.ps1`.
+- Lista de plataformas (Android e iOS) para Pixelito y Bichito.

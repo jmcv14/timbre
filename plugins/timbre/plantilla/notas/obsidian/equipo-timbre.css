@@ -1,0 +1,16 @@
+/* Equipo de agentes Timbre: un color y un ícono por agente en los callouts.
+   Actívalo en Obsidian: Ajustes > Apariencia > Fragmentos CSS. */
+
+.callout[data-callout="usuario"]            { --callout-color: 120, 120, 120; --callout-icon: lucide-user; }
+.callout[data-callout="recepcion"]          { --callout-color: 214, 92, 60;   --callout-icon: lucide-headset; }
+.callout[data-callout="analista-funcional"] { --callout-color: 70, 110, 190;  --callout-icon: lucide-clipboard-list; }
+.callout[data-callout="ux-ui"]              { --callout-color: 200, 80, 140;  --callout-icon: lucide-pen-tool; }
+.callout[data-callout="frontend"]           { --callout-color: 40, 150, 170;  --callout-icon: lucide-smartphone; }
+.callout[data-callout="backend"]            { --callout-color: 90, 100, 200;  --callout-icon: lucide-braces; }
+.callout[data-callout="bbdd"]               { --callout-color: 30, 140, 100;  --callout-icon: lucide-database; }
+.callout[data-callout="servidores"]         { --callout-color: 110, 120, 135; --callout-icon: lucide-server; }
+.callout[data-callout="seguridad"]          { --callout-color: 190, 50, 60;   --callout-icon: lucide-shield-check; }
+.callout[data-callout="qa"]                 { --callout-color: 210, 150, 30;  --callout-icon: lucide-bug; }
+.callout[data-callout="marketing"]          { --callout-color: 230, 110, 40;  --callout-icon: lucide-megaphone; }
+.callout[data-callout="videos"]             { --callout-color: 150, 80, 190;  --callout-icon: lucide-clapperboard; }
+.callout[data-callout="copywriter"]         { --callout-color: 160, 120, 70;  --callout-icon: lucide-feather; }

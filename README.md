@@ -1,0 +1,240 @@
+# Timbre · un equipo de agentes en español para Claude Code
+
+**Le hablas a una sola persona, Timbre, y ella arma el equipo que tu pedido necesita.** Timbre clasifica cada pedido, decide quién trabaja y le pasa a cada agente solo lo que necesita leer. Al final te entrega un resumen claro. Detrás tiene 11 especialistas: requisitos, UX, frontend, backend, base de datos, servidores, seguridad, QA, marketing, videos y textos. El proyecto queda documentado en una bóveda de Obsidian que mejora con cada tarea.
+
+Está hecho para gastar pocos tokens, no repetir preguntas y no perder decisiones, y todo funciona en español.
+
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE) · [Cómo contribuir](CONTRIBUTING.md) · [English summary](README.en.md)
+
+---
+
+## ¿Qué problema resuelve?
+
+Si usas Claude Code en un proyecto que crece, seguro te pasó:
+
+- **Se gasta el plan en leer.** El modelo recorre carpetas y archivos enormes «por si acaso».
+- **Se olvidan las decisiones.** Dijiste hace dos semanas que el plan gratis tiene 300 productos y hoy te lo vuelven a preguntar o, peor, se lo inventan.
+- **Un solo agente hace de todo.** Diseña, programa, revisa seguridad y escribe el texto de la tienda con el mismo criterio.
+- **La documentación se repite en tres lugares** y ninguno está al día.
+
+Timbre lo resuelve con una idea simple: **una recepción que piensa y especialistas que ejecutan, con una bóveda de notas como memoria compartida**.
+
+## Cómo funciona
+
+```mermaid
+flowchart LR
+    U([Tú]) --> T[Timbre<br/>recepción]
+    T -->|Nivel 0 y 1| T
+    T -->|Nivel 2| L[Lupa<br/>requisitos]
+    L --> P{Plan por área}
+    P --> PX[Pixelito<br/>frontend]
+    P --> TU[Tuerca<br/>backend]
+    P --> BA[Baúl<br/>base de datos]
+    PX & TU & BA --> R[Revisión:<br/>Candado · Pincelina · Bichito]
+    R --> C[Lupa cierra:<br/>notas y mapa]
+    C --> T
+    T --> U
+    N[(notas/ en Obsidian<br/>docs/mapa/)] -.contexto.- T & L & PX & TU & BA
+```
+
+1. **Le hablas solo a Timbre.** Corre en tu sesión principal con el modelo más capaz y esfuerzo alto, porque es la que analiza y decide.
+2. **Ella clasifica el pedido en tres niveles:**
+
+   | Nivel | Cuándo | Quién trabaja |
+   |---|---|---|
+   | **0 · Directo** | Una pregunta que las notas responden, o un cambio de una línea | Solo Timbre |
+   | **1 · Rápido** | Un error con causa clara, un texto, un estilo (hasta unos 3 archivos) | Timbre directo; un agente solo si es largo o de otra especialidad |
+   | **2 · Completo** | Una función nueva, cambios en la base de datos, login, pagos, producción o algo que cruza varias áreas | El equipo, con tarjeta, plan y revisión cruzada |
+
+3. **A cada agente le arma un paquete de contexto:**
+   - la tarjeta de la tarea;
+   - qué hacer y qué NO hacer;
+   - 3 o 4 notas exactas;
+   - los archivos a tocar;
+   - las reglas que aplican;
+   - qué debe entregar.
+
+   El agente lee solo eso. No carga tu `CLAUDE.md` (`omitClaudeMd: true`) y tiene un tope de turnos.
+4. **Nadie adivina.** Si a un agente le falta un requisito, se detiene y se lo pide a Timbre. Ella lo busca en las notas y, si no está, te pregunta a ti. Tu respuesta queda guardada para que no te lo vuelvan a preguntar.
+5. **La conversación del equipo queda en una tarjeta** (`notas/equipo/AAAA-MM-DD-tarea.md`) con mensajes cortos tipo chat. Cada agente tiene su color e ícono en Obsidian, y hay una **Sala del equipo** animada para verlos «hablar».
+6. **Al cerrar, cada cosa se anota en un solo lugar:**
+   - el detalle técnico, en la ficha del área (`docs/mapa/`);
+   - la decisión, en una línea en `notas/decisiones.md`;
+   - lo global, en `AGENTS.md`.
+
+   Así las notas mejoran con cada tarea en vez de pudrirse.
+
+## El equipo
+
+| Personaje | id | Qué hace | Modelo · esfuerzo · turnos |
+|---|---|---|---|
+| 🛎️ **Timbre** | `recepcion` | Recepción: clasifica, arma paquetes, coordina, resume | el más capaz · high (tu sesión) |
+| 🔍 **Lupa** | `analista-funcional` | Requisitos, criterios de aceptación, huecos de análisis; mantiene notas y mapa | sonnet · medium · 12 |
+| 🎨 **Pincelina** | `ux-ui` | Flujos, pantallas y estados antes de programar; revisa que se vea como se definió | sonnet · medium · 12 |
+| 📱 **Pixelito** | `frontend` | Pantallas, componentes, navegación, estado del cliente | sonnet · medium · 25 |
+| 🔩 **Tuerca** | `backend` | API, servicios, validaciones, reglas de negocio, integraciones | opus · medium · 25 |
+| 🗄️ **Baúl** | `bbdd` | Esquema, migraciones, índices, consultas | sonnet · medium · 15 |
+| 🔌 **Enchufe** | `servidores` | Despliegue, CI/CD, variables, logs, respaldos, costos | haiku · medium · 12 |
+| 🔒 **Candado** | `seguridad` | Revisa datos de usuarios, login, permisos, pagos, archivos (no edita código) | opus · medium · 10 |
+| 🐞 **Bichito** | `qa` | Pruebas contra los criterios, casos borde, errores reportados | sonnet · medium · 20 |
+| 📣 **Bocina** | `marketing` | Público, competencia, precios, lanzamiento, métricas, briefs | sonnet · medium · 15 |
+| 🎬 **Claqueta** | `videos` | Guiones, storyboards, textos en pantalla | haiku · medium · 8 |
+| ✒️ **Plumita** | `copywriter` | Textos de tiendas de apps, redes, correos, notificaciones | sonnet · medium · 8 |
+
+Los modelos se asignan por costo y dificultad: `opus` solo donde un error sale caro (backend y seguridad), `haiku` donde el trabajo es más mecánico (servidores y guiones) y `sonnet` para el resto. Todo se cambia en una línea.
+
+## Requisitos
+
+- **[Claude Code](https://code.claude.com)** reciente. `omitClaudeMd` en los agentes necesita la versión 2.1.271 o posterior.
+- Un plan con acceso a `opus`, `sonnet` y `haiku`. Si no lo tienes, cambia el `model:` de cada agente.
+- **[Obsidian](https://obsidian.md)** (opcional pero recomendado) para ver las notas y las tarjetas con colores.
+
+## Instalación
+
+### Opción A · como plugin (recomendada)
+
+Dentro de Claude Code, en tu proyecto:
+
+```text
+/plugin marketplace add TU_USUARIO/timbre
+/plugin install timbre@timbre
+/timbre:instalar
+/timbre:armar-mapa
+```
+
+- Los dos primeros comandos agregan este repositorio como catálogo e instalan los 11 agentes y las skills.
+- `/timbre:instalar` copia a tu proyecto las plantillas de Timbre, el mapa y la bóveda, **sin pisar nada que ya exista**.
+- `/timbre:armar-mapa` recorre tu proyecto una sola vez y llena el mapa (te pregunta antes de escribir).
+
+Reinicia Claude Code (o escribe `/clear`) para que cargue a Timbre.
+
+### Opción B · copiando archivos (sin plugin)
+
+```bash
+git clone https://github.com/TU_USUARIO/timbre.git
+bash timbre/scripts/instalar.sh /ruta/a/tu/proyecto
+```
+
+En Windows:
+
+```powershell
+git clone https://github.com/TU_USUARIO/timbre.git
+powershell -ExecutionPolicy Bypass -File timbre\scripts\instalar.ps1 -Destino "C:\ruta\a\tu\proyecto"
+```
+
+El script copia los agentes a `.claude/agents/` y las skills a `.claude/skills/` (sin el prefijo `timbre:`), junto con las plantillas. Luego, en Claude Code: `/armar-mapa`.
+
+## Tus primeros 10 minutos
+
+1. Instala (opción A o B).
+2. Corre `/timbre:armar-mapa`. Timbre te propone las áreas de tu proyecto (por ejemplo «Cuenta y sesión», «Pagos», «Búsqueda»): confírmalas.
+3. Abre `notas/` como bóveda en Obsidian y activa el fragmento CSS `equipo-timbre` (Ajustes › Apariencia › Fragmentos CSS).
+4. Escribe en `notas/decisiones.md` 3 a 5 reglas que ya tengas claras («los precios van sin decimales», «nunca mostramos el correo de otro usuario»…).
+5. Pídele algo a Timbre. Por ejemplo: «El botón de guardar del perfil no hace nada». Te dirá qué nivel eligió y quién trabaja.
+
+## Cómo hablarle a Timbre
+
+Háblale normal, en español. Algunas órdenes útiles:
+
+| Quieres… | Dile |
+|---|---|
+| Un arreglo rápido | «El botón de guardar del perfil no responde» |
+| Una función nueva con todo el equipo | «Quiero que los usuarios puedan guardar favoritos» |
+| Forzar el nivel | «Hazlo como nivel 2» · «Esto es nivel 1, hazlo tú» |
+| Consultar algo ya decidido | «¿Qué decidimos sobre el plan gratis?» |
+| Registrar una regla | «Anota esta regla: los precios se muestran sin decimales» |
+| Solo un especialista | «Pásale a Candado el login para que lo revise» · «Que Bocina me arme el brief del lanzamiento» |
+| Ver cómo va una tarea | «¿Cómo va la tarjeta de favoritos?» |
+| Cerrar y documentar | «Cierra la tarea» |
+| Ordenar las notas | «Arma el mapa» · «Revisa el equipo» |
+
+Si un agente tiene dudas, Timbre te las junta en **un solo mensaje** (máximo 3 preguntas, con opciones cuando se puede).
+
+## Skills (comandos)
+
+| Comando | Para qué |
+|---|---|
+| `/timbre:instalar` | Copia las plantillas a tu proyecto sin pisar nada. Una vez por proyecto. |
+| `/timbre:armar-mapa [área]` | Recorre el proyecto y llena `AGENTS.md`, `docs/mapa/` y `notas/equipo/00-mapa.md`. Con un área, solo esa ficha. |
+| `/timbre:nueva-tarea <nombre>: <pedido>` | Crea la tarjeta de una tarea de nivel 2 con tu pedido como primer mensaje. |
+| `/timbre:cerrar-tarea [tarjeta]` | Lista de cierre: cada cosa en un solo lugar, límites de tamaño, tarjeta cerrada. |
+| `/timbre:revisar-equipo` | Revisión semanal: tamaños, duplicados, fichas sin índice, tarjetas olvidadas. |
+
+Con la opción B, los mismos comandos van sin prefijo: `/armar-mapa`, `/cerrar-tarea`…
+
+### Comandos de Claude Code que te sirven con Timbre
+
+| Comando | Para qué |
+|---|---|
+| `/effort medium` · `/effort high` | Baja el esfuerzo de Timbre en días de cosas pequeñas; súbelo para tareas grandes |
+| `/clear` | Antes de un tema nuevo sin relación con el anterior |
+| `/usage` | Ver cuánto llevas gastado |
+| `/agents` | Ver y editar los agentes |
+| `/plugin` | Actualizar o quitar el plugin |
+
+## Qué queda en tu proyecto
+
+```text
+tu-proyecto/
+├── CLAUDE.md                 ← conecta a Timbre: @AGENTS.md y @.claude/equipo.md
+├── AGENTS.md                 ← índice corto (≤ 18 KB): stack, carpetas, área → ficha, reglas globales
+├── sala-del-equipo.html      ← los agentes «hablando» en vivo
+├── .claude/
+│   ├── equipo.md             ← quién es Timbre y cómo coordina
+│   ├── settings.json         ← modelo y esfuerzo de Timbre
+│   ├── agents/  (opción B)   ← los 11 especialistas
+│   └── skills/  (opción B)   ← los comandos
+├── docs/
+│   ├── MAPA.md               ← índice de fichas técnicas
+│   └── mapa/<area>.md        ← una ficha por área (≤ 40 KB): archivos, flujo, reglas, trampas
+└── notas/                    ← bóveda de Obsidian
+    ├── decisiones.md         ← una línea por decisión, la más reciente arriba
+    ├── pendientes.md
+    └── equipo/
+        ├── 00-mapa.md        ← tema → ficha → notas → agente (lo leen todos primero)
+        ├── README-equipo.md
+        ├── _plantilla-tarjeta.md
+        └── AAAA-MM-DD-tarea.md
+```
+
+## Las 7 reglas que lo hacen barato
+
+1. **Obsidian primero.** El mapa dice dónde está cada cosa. Nadie recorre carpetas a ciegas.
+2. **Paquete de contexto.** Cada agente lee solo lo que Timbre le pasa.
+3. **Dos búsquedas y pregunta.** Si no aparece en dos intentos, se pregunta en vez de seguir gastando.
+4. **Revisores solo cuando aplica.** Candado, si hay datos de usuarios o dinero; Baúl, si cambia el esquema.
+5. **Respuestas cortas.** Máximo 10 líneas a Timbre; el detalle va en la tarjeta.
+6. **Un solo lugar por cosa.** Nada se escribe tres veces.
+7. **Límites por tamaño.** `AGENTS.md` ≤ 18 KB porque se carga en cada sesión; cada ficha ≤ 40 KB.
+
+## Personalizar
+
+- **Modelo o esfuerzo de un agente:** las líneas `model:` y `effort:` de su archivo.
+- **Modelo de Timbre:** `.claude/settings.json`.
+- **Nombre y personalidad:** el cuerpo de cada agente y `.claude/equipo.md`. Timbre le dice «jefe» al usuario; cámbialo si quieres.
+- **Idioma o variante:** los agentes escriben en «español cercano». Si tu equipo habla otra variante (México, España, Argentina…), dilo en `AGENTS.md`.
+- **Agregar un agente:** mira [guias/crear-un-agente.md](guias/crear-un-agente.md).
+- Todo lo demás: [guias/personalizar.md](guias/personalizar.md).
+
+## Guías
+
+- [Cómo funciona por dentro](guias/como-funciona.md): niveles, paquete de contexto, tarjeta, mensajes y cierre.
+- [Personalizar](guias/personalizar.md): modelos, nombres, idioma, límites y stack.
+- [Crear un agente](guias/crear-un-agente.md): la anatomía de un agente, paso a paso.
+- [Preguntas frecuentes](guias/preguntas-frecuentes.md).
+- [Ejemplo completo de una tarea de nivel 2](ejemplos/tarjeta-nivel-2.md).
+
+## Contribuir
+
+Timbre es de la comunidad. Puedes:
+- proponer un agente nuevo;
+- mejorar uno existente;
+- traducirlo a otra variante del español;
+- compartir una skill que te ahorre tiempo;
+- contar cómo te fue.
+
+Lee [CONTRIBUTING.md](CONTRIBUTING.md) para empezar. Las primeras contribuciones son bienvenidas.
+
+## Licencia
+
+[MIT](LICENSE): úsalo, cámbialo y compártelo, también en proyectos comerciales.

@@ -1,0 +1,25 @@
+---
+name: nueva-tarea
+description: Crea la tarjeta de una tarea de nivel 2 en notas/equipo/ con la plantilla del equipo Timbre y el pedido del usuario como primer mensaje. Timbre la usa al arrancar el flujo completo; el usuario también puede llamarla.
+argument-hint: "<nombre corto de la tarea>: <pedido del usuario>"
+---
+
+# Nueva tarjeta de tarea
+
+1. Nombre del archivo: `notas/equipo/AAAA-MM-DD-<nombre-corto>.md`.
+   - Fecha de hoy en la zona horaria del proyecto (la dice `AGENTS.md`).
+   - Nombre corto en minúsculas y con guiones.
+   - Si ya existe, agrega `-2`.
+2. Contenido: copia `notas/equipo/_plantilla-tarjeta.md`.
+   - Si no existe en el proyecto, usa la estructura de abajo.
+   - Pon **Nivel:** 2 y **Estado:** análisis.
+3. Primer mensaje en **Conversación**, con las palabras del usuario tal cual:
+
+   ```
+   > [!usuario] para recepcion · AAAA-MM-DD HH:MM · pedido
+   > <pedido del usuario>
+   ```
+
+4. Responde con la ruta de la tarjeta y el siguiente paso del flujo: Lupa escribe requisitos y criterios.
+
+Estructura mínima (si falta la plantilla): `# Tarea: <nombre>`, **Nivel**, **Estado**, y las secciones `## Conversación`, `## Requisitos y criterios de aceptación`, `## Planes`, `## Hecho`, `## Para las notas`, `## Pendiente y riesgos`.

@@ -1,0 +1,51 @@
+---
+name: instalar
+description: Instala el equipo Timbre en el proyecto actual. Copia las plantillas (CLAUDE.md, AGENTS.md, .claude/equipo.md, docs/MAPA.md, la bóveda notas/ y la Sala del equipo) sin pisar nada que ya exista. Úsala una sola vez por proyecto.
+disable-model-invocation: true
+argument-hint: "[carpeta del proyecto, por defecto la actual]"
+---
+
+# Instalar el equipo Timbre
+
+Vas a dejar listo el equipo Timbre en el proyecto del usuario. Los 11 agentes ya vienen en el plugin; lo que falta es copiar las plantillas que definen a Timbre (la recepción), el mapa técnico y la bóveda de notas.
+
+## Dónde están las plantillas
+
+En la carpeta `plantilla/` del plugin: dos niveles arriba de la carpeta base de esta skill (`<carpeta base>/../../plantilla`). Si no la encuentras, detente y dile al usuario que reinstale el plugin.
+
+Destino: la carpeta que te pasen como argumento o, si no hay argumento, la carpeta de trabajo actual.
+
+## Pasos
+
+1. **Revisa qué existe ya** en el destino: `CLAUDE.md`, `AGENTS.md`, `.claude/equipo.md`, `.claude/settings.json`, `docs/MAPA.md`, `docs/mapa/`, `notas/`. Nunca borres ni sobrescribas un archivo del usuario.
+2. **Copia** (solo si el destino no existe):
+
+   | Desde `plantilla/` | Hacia el proyecto |
+   |---|---|
+   | `AGENTS.md` | `AGENTS.md` |
+   | `claude/equipo.md` | `.claude/equipo.md` |
+   | `claude/settings.json` | `.claude/settings.json` |
+   | `docs/MAPA.md` | `docs/MAPA.md` |
+   | `docs/mapa/_plantilla-ficha.md` | `docs/mapa/_plantilla-ficha.md` |
+   | `notas/README.md`, `notas/decisiones.md`, `notas/pendientes.md` | `notas/` |
+   | `notas/equipo/00-mapa.md`, `notas/equipo/_plantilla-tarjeta.md`, `notas/equipo/README-equipo.md` | `notas/equipo/` |
+   | `notas/obsidian/equipo-timbre.css` | `notas/.obsidian/snippets/equipo-timbre.css` |
+   | `sala-del-equipo.html` | `sala-del-equipo.html` |
+
+3. **CLAUDE.md:**
+   - Si no existe, copia `plantilla/CLAUDE.md`.
+   - Si ya existe, no lo reemplaces: agrega al final solo las líneas que falten, `@AGENTS.md` y `@.claude/equipo.md`, cada una en su propia línea.
+4. **Si `AGENTS.md` ya existía:** no lo toques. Dile al usuario que su `AGENTS.md` actual se queda como está y que la plantilla de referencia quedó en `<carpeta base>/../../plantilla/AGENTS.md`. Ofrécele fusionarlas después, con su visto bueno.
+5. **Si `.claude/settings.json` ya existía:** no lo toques. Cuéntale que Timbre funciona mejor con `"model": "opus"` y `"effortLevel": "high"`, y que esas dos claves las puede agregar él.
+6. **Resume en español simple:**
+   - qué se copió y qué ya existía;
+   - que abra `notas/` como bóveda en Obsidian;
+   - que active el fragmento CSS `equipo-timbre` (Ajustes › Apariencia › Fragmentos CSS);
+   - que reinicie Claude Code (o escriba `/clear`) para que cargue a Timbre;
+   - que el siguiente paso es `/timbre:armar-mapa`.
+
+## Reglas
+
+- No inventes contenido del proyecto en las plantillas: los campos `<entre ángulos>` los llena `/timbre:armar-mapa` o el usuario.
+- No hagas commit ni push.
+- No uses el navegador ni controles el PC.
