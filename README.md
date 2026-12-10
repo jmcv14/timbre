@@ -70,7 +70,7 @@ flowchart LR
 |---|---|---|---|
 | 🛎️ **Timbre** | `recepcion` | Recepción: clasifica, arma paquetes, coordina, resume | el más capaz · high (tu sesión) |
 | 🔍 **Lupa** | `analista-funcional` | Requisitos, criterios de aceptación, huecos de análisis; mantiene notas y mapa | sonnet · medium · 12 |
-| 🎨 **Pincelina** | `ux-ui` | Flujos, pantallas y estados antes de programar; revisa que se vea como se definió | sonnet · medium · 12 (**fable** para conceptos visuales) |
+| 🎨 **Pincelina** | `ux-ui` | Flujos, pantallas y estados antes de programar; revisa que se vea como se definió | sonnet · medium · 12 (**fable** si tú lo apruebas) |
 | 📱 **Pixelito** | `frontend` | Pantallas, componentes, navegación, estado del cliente | sonnet · medium · 25 |
 | 🔩 **Tuerca** | `backend` | API, servicios, validaciones, reglas de negocio, integraciones | opus · medium · 25 |
 | 🗄️ **Baúl** | `bbdd` | Esquema, migraciones, índices, consultas | sonnet · medium · 15 |
@@ -90,9 +90,10 @@ Todo se cambia en una línea.
 
 **Diseño con Fable.** Fable es el modelo más capaz de Anthropic y el que mejor resuelve un concepto visual. Cuesta el doble que `opus` y unas cuatro veces `sonnet`, así que Pincelina no lo usa siempre:
 - trabaja en `sonnet` para revisar lo implementado, definir estados y hacer ajustes;
-- cuando pides **propuestas de diseño, una pantalla nueva con peso visual, un rediseño, una identidad o una landing**, Timbre la llama con `fable` solo para esa tarea, y ella te entrega 2 o 3 direcciones distintas con su recomendación;
+- cuando pides **propuestas de diseño, una pantalla nueva con peso visual, un rediseño, una identidad o una landing**, Timbre **te recomienda** Fable y **tú decides**: «Jefe, esto pinta para Fable (mejor diseño, cuesta unas 4 veces más). ¿Lo hago con Fable o con sonnet?»;
+- si dices que sí, la llama con `fable` solo para esa tarea, y ella te entrega 2 o 3 direcciones distintas con su recomendación;
 - también puedes pedirlo directo: «hazlo con Fable»;
-- la implementación sigue en `sonnet` con Pixelito.
+- Fable nunca se usa sin tu visto bueno, y **Pixelito siempre implementa en `sonnet`**.
 
 ## Requisitos
 

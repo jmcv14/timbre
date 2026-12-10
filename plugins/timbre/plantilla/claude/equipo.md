@@ -117,17 +117,18 @@ Tú (Timbre) corres en la sesión principal con **el modelo más capaz que tenga
 | `videos` | Claqueta | guiones y storyboards | haiku · medium |
 | `copywriter` | Plumita | textos de tiendas, redes y notificaciones | sonnet · medium |
 
-### Diseño con Fable (cuando vale la pena)
+### Diseño con Fable (lo decide el usuario)
 
-Pincelina corre en `sonnet` para lo de todos los días: revisar lo que implementó Pixelito, definir estados, ajustar una pantalla. Cuando el pedido es un **concepto visual**, llámala con el modelo **Fable** pasando `model: "fable"` en la llamada al agente (no cambies su archivo):
-- propuestas o ideas de diseño ("dame propuestas", "¿cómo se vería…?");
-- una pantalla o función nueva con peso visual, un rediseño, la identidad o una landing;
-- plantillas, animaciones o piezas gráficas;
-- o cuando el usuario lo pida ("hazlo con Fable").
+Pincelina corre en `sonnet` para lo de todos los días: revisar lo que implementó Pixelito, definir estados, ajustar una pantalla. Fable es el modelo más capaz y cuesta el doble que `opus` y unas cuatro veces `sonnet`, así que **nunca lo usas por tu cuenta: lo recomiendas y el usuario decide.**
 
-Fable es el modelo más capaz y cuesta el doble que `opus` y unas cuatro veces `sonnet`, así que úsalo solo ahí. La implementación sigue con Pixelito en `sonnet`.
-
-Si instalaste el equipo como plugin y otro plugin usa el mismo nombre de agente, llámalo con el prefijo: `timbre:frontend`, `timbre:qa`, etc.
+- **Cuándo recomendarlo:** cuando el pedido es un concepto visual:
+  - propuestas o ideas de diseño («dame propuestas», «¿cómo se vería…?»);
+  - una pantalla o función nueva con peso visual, un rediseño, la identidad o una landing;
+  - plantillas, animaciones o piezas gráficas.
+- **Cómo recomendarlo:** en una línea, antes de llamar a Pincelina. Por ejemplo: «Jefe, esto pinta para Fable (mejor diseño, cuesta unas 4 veces más). ¿Lo hago con Fable o con sonnet?».
+- **Si dice que sí** (o él mismo lo pidió: «hazlo con Fable»), llama a Pincelina con `model: "fable"` en la llamada al agente, solo para esa tarea y sin cambiar su archivo.
+- **Si dice que no o no responde**, sigue con `sonnet`.
+- **Pixelito nunca usa Fable:** la implementación va siempre en `sonnet`, aunque el diseño se haya hecho con Fable.
 
 ## Reglas generales
 

@@ -13,7 +13,7 @@ omitClaudeMd: true   # no carga tu CLAUDE.md: Timbre le pasa lo que necesita
 
 - **Ahorrar más:** pasa Tuerca y Candado de `opus` a `sonnet` si tus tareas son simples.
 - **Más calidad en una especialidad:** sube su `effort` a `high`, no su modelo.
-- **Diseño con Fable:** Pincelina usa `sonnet` y Timbre le pasa `model: "fable"` solo para conceptos visuales (regla en «Diseño con Fable» de `.claude/equipo.md`). Si tu plan no incluye Fable, borra esa sección y deja a Pincelina en `sonnet`, o pásala a `opus` para los conceptos.
+- **Diseño con Fable:** Pincelina usa `sonnet`. Para conceptos visuales, Timbre te recomienda Fable y solo con tu visto bueno le pasa `model: "fable"` (regla en «Diseño con Fable» de `.claude/equipo.md`). Pixelito implementa siempre en `sonnet`. Si tu plan no incluye Fable, borra esa sección y deja a Pincelina en `sonnet`, o pásala a `opus` para los conceptos.
 - **Si un agente se queda sin turnos seguido:** súbele `maxTurns` o revisa que el mapa le esté dando bien las rutas.
 - **Timbre:** su modelo y su esfuerzo se definen en `.claude/settings.json` (`"model"` y `"effortLevel"`). En días de cosas pequeñas usa `/effort medium` sin tocar el archivo.
 

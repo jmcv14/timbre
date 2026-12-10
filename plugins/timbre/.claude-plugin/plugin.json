@@ -1,6 +1,6 @@
 {
   "name": "timbre",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Equipo de agentes en español para Claude Code: Timbre en recepción y 11 especialistas (requisitos, UX, frontend, backend, base de datos, servidores, seguridad, QA, marketing, videos y textos), con notas en Obsidian, mapa por fichas y ahorro de tokens.",
   "author": { "name": "Comunidad Timbre" },
   "license": "MIT",

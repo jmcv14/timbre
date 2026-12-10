@@ -4,6 +4,10 @@ Formato: lo más reciente arriba. Cada versión dice qué cambió para quien usa
 
 ## Sin publicar
 
+## 1.1.1 · Fable lo decide el usuario
+
+- Fable lo decide el usuario: Timbre lo recomienda para conceptos visuales y solo lo usa con su visto bueno. Pixelito implementa siempre en `sonnet`.
+
 ## 1.1.0 · diseño con Fable y skills recomendadas
 
 - Diseño con Fable: Pincelina usa `sonnet` y Timbre la llama con `fable` solo para conceptos visuales (propuestas, rediseños, pantallas nuevas).

@@ -18,7 +18,7 @@ Everything (agents, docs and messages) is **in Spanish**, aimed at the Spanish-s
   - Technical detail goes in `docs/mapa/<area>.md`.
   - Decisions go as one line in `notas/decisiones.md`.
   - `AGENTS.md` holds only global rules.
-- **Fable for design concepts.** The UX agent runs on `sonnet` day to day. For visual proposals, redesigns or new screens, Timbre calls it with the `fable` model for just that task and gets 2–3 directions with a recommendation.
+- **Fable for design concepts.** The UX agent runs on `sonnet` day to day. For visual proposals, redesigns or new screens, Timbre recommends the `fable` model and the user decides. Only with that approval does it run that one task on Fable and get back 2–3 directions with a recommendation. Implementation always stays on `sonnet`.
 - **Team room.** A small HTML page shows the agents chatting with speech bubbles as they work.
 
 ## Install
