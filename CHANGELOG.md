@@ -4,6 +4,22 @@ Formato: lo más reciente arriba. Cada versión dice qué cambió para quien usa
 
 ## Sin publicar
 
+## 2.0.0 · Timbre hace el trabajo; los especialistas, solo cuando conviene
+
+**Qué cambió, en simple.** Antes, una tarea grande (nivel 2) obligaba a un recorrido fijo: Lupa analizaba, cada área hacía su plan, había una revisión cruzada (Candado, Pincelina, Bichito) y Lupa cerraba. En uso real eso salía caro: cada agente arranca de cero y en cada pase se perdía un poco de contexto, a veces dos agentes repetían trabajo, y los agentes se quedaban sin turnos a mitad de tarea y había que reanudarlos. Ahora:
+
+- **Timbre lo hace ella, también lo grande:** entiende, planea, programa, prueba y anota en el mapa y en las decisiones al terminar. Los niveles 0 y 1 siguen igual. El nivel 2 pasa a significar «tarea grande o riesgosa»: abre una tarjeta, escribe requisitos y plan y **te pide el visto bueno** cuando toca (esquema de la base de datos, borrar datos, producción, dinero, contradecir una decisión tuya).
+- **Los especialistas son opcionales.** Timbre solo delega para: piezas realmente **en paralelo**, una **revisión con ojos frescos** (Candado en seguridad, con el código y no con sus conclusiones), **investigar** en la web o en muchos archivos, **otra especialidad** (marketing, textos, videos) y **diseño con Fable** si lo apruebas. Nunca «por si acaso» ni para que alguien opine.
+- **Ya no son obligatorios:** el análisis previo de Lupa, las rondas de revisión cruzada, la verificación de Bichito y el cierre de Lupa. Lupa sigue disponible si pides requisitos o documentación, Bichito para pruebas grandes y Pincelina para revisar una pantalla nueva.
+- **Nueva sección «Cómo delegar bien»:** el encargo va completo en el mensaje, un commit por cada parte terminada, un tope de turnos realista, si un agente se queda sin turnos se reanuda con lo pendiente (no desde cero) y Timbre revisa lo entregado antes de dártelo por hecho.
+- **Sesiones cortas para gastar menos cuota.** Cada mensaje vuelve a leer todo el contexto, así que una sesión larga sale cara. Cuando la conversación ronda los 200.000 tokens (Claude Code lo muestra o avisa que va a compactar), antes de un cambio grande o de un pedido sin relación, Timbre termina lo que hace, deja un traspaso corto (en la tarjeta o en `notas/equipo/traspaso-AAAA-MM-DD.md`) y te pide seguir en una sesión nueva: «Hola Timbre, sigue con el traspaso de hoy». Esto reemplaza al aviso suelto de `/clear`.
+- **Se conserva:** memoria ordenada (`notas/decisiones.md`, fichas en `docs/mapa/`, «cada cosa en un solo lugar», Obsidian primero), español, la voz de Timbre, los niveles 0 y 1, el ahorro de tokens y la tarjeta (ahora solo para tareas grandes).
+- El README, las guías, el ejemplo de tarjeta, la plantilla de tarjeta y las skills `nueva-tarea` y `cerrar-tarea` se ajustaron a este flujo. Las descripciones de Lupa y Bichito ya no dicen que siempre los llaman.
+
+**Cómo actualizar.** El comportamiento de Timbre vive en `.claude/equipo.md` de tu proyecto. Actualiza el plugin (reinstálalo desde `/plugin`) y vuelve a correr `/timbre:instalar`: al ver un `equipo.md` de la versión 1.x te pregunta si quieres actualizarlo y, si dices que sí, guarda el tuyo como `.claude/equipo.v1.md` de respaldo. Después cierra y abre Claude Code. Si instalaste con los scripts, copia a mano `plugins/timbre/plantilla/claude/equipo.md` sobre tu `.claude/equipo.md` (guardando antes tus cambios propios). Tus notas, fichas y decisiones no se tocan.
+
+**Si quieres delegar más como antes**, díselo: «que Lupa me arme los requisitos», «que Candado revise esto», «hazlo en paralelo con Tuerca y Pixelito», «que Bichito pruebe todo». Los 11 agentes siguen instalados y con su misma especialidad y modelo.
+
 ## 1.2.1 · ajustes tras la primera prueba real
 
 - README: qué hace cada comando y cómo instalar desde la app de escritorio (el primer comando abre una ventana y ya instala).

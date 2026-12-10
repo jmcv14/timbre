@@ -5,7 +5,7 @@
     {
       "name": "timbre",
       "source": "./plugins/timbre",
-      "description": "Equipo de agentes en español para Claude Code: Timbre en recepción y 11 especialistas, con notas en Obsidian y ahorro de tokens."
+      "description": "Timbre, una asistente en español para Claude Code: hace el trabajo con memoria ordenada en Obsidian y llama a 11 especialistas solo cuando conviene. Ahorra tokens."
     }
   ]
 }

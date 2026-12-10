@@ -1,6 +1,6 @@
 ---
 name: nueva-tarea
-description: Crea la tarjeta de una tarea de nivel 2 en notas/equipo/ con la plantilla del equipo Timbre y el pedido del usuario como primer mensaje. Timbre la usa al arrancar el flujo completo; el usuario también puede llamarla.
+description: Crea la tarjeta de una tarea grande o riesgosa (nivel 2) en notas/equipo/ con la plantilla del equipo Timbre y el pedido del usuario como primer mensaje. Timbre la usa al empezar una tarea grande; el usuario también puede llamarla.
 argument-hint: "<nombre corto de la tarea>: <pedido del usuario>"
 ---
 
@@ -12,7 +12,7 @@ argument-hint: "<nombre corto de la tarea>: <pedido del usuario>"
    - Si ya existe, agrega `-2`.
 2. Contenido: copia `notas/equipo/_plantilla-tarjeta.md`.
    - Si no existe en el proyecto, usa la estructura de abajo.
-   - Pon **Nivel:** 2 y **Estado:** análisis.
+   - Pon **Nivel:** 2 y **Estado:** entender.
 3. Primer mensaje en **Conversación**, con las palabras del usuario tal cual:
 
    ```
@@ -20,9 +20,9 @@ argument-hint: "<nombre corto de la tarea>: <pedido del usuario>"
    > <pedido del usuario>
    ```
 
-4. Responde con la ruta de la tarjeta y el siguiente paso del flujo: Lupa escribe requisitos y criterios.
+4. Responde con la ruta de la tarjeta y el siguiente paso: Timbre escribe los requisitos y criterios de aceptación en la tarjeta y luego el plan.
 
-Estructura mínima (si falta la plantilla): `# Tarea: <nombre>`, **Nivel**, **Estado**, y las secciones `## Conversación`, `## Requisitos y criterios de aceptación`, `## Planes`, `## Hecho`, `## Para las notas`, `## Pendiente y riesgos`.
+Estructura mínima (si falta la plantilla): `# Tarea: <nombre>`, **Nivel**, **Estado**, y las secciones `## Conversación`, `## Requisitos y criterios de aceptación`, `## Plan`, `## Hecho`, `## Para las notas`, `## Pendiente y riesgos`.
 
 ## Reglas
 

@@ -1,8 +1,10 @@
-# Timbre · un equipo de agentes en español para Claude Code
+# Timbre · una asistente en español para Claude Code
 
-**Le hablas a una sola persona, Timbre, y ella arma el equipo que tu pedido necesita.** Timbre clasifica cada pedido, decide quién trabaja y le pasa a cada agente solo lo que necesita leer. Al final te entrega un resumen claro. Detrás tiene 11 especialistas: requisitos, UX, frontend, backend, base de datos, servidores, seguridad, QA, marketing, videos y textos. El proyecto queda documentado en una bóveda de Obsidian que mejora con cada tarea.
+**Le hablas a una sola persona, Timbre, y ella hace el trabajo.** Entiende tu pedido, lo planea, lo programa, lo prueba y deja anotado lo aprendido en una memoria ordenada (una bóveda de Obsidian que mejora con cada tarea). **Solo llama a especialistas cuando conviene:** para trabajo realmente en paralelo, una revisión de seguridad con ojos frescos, investigar a fondo, o marketing, textos y videos. Tiene 11 a la mano: requisitos, UX, frontend, backend, base de datos, servidores, seguridad, QA, marketing, videos y textos.
 
 Está hecho para gastar pocos tokens, no repetir preguntas y no perder decisiones, y todo funciona en español.
+
+> **Versión 2.0:** Timbre dejó de obligar a un recorrido fijo de agentes. Hace ella el trabajo, también lo grande, y delega solo cuando de verdad ayuda. Mira [qué cambió](CHANGELOG.md).
 
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE) · [Cómo contribuir](CONTRIBUTING.md) · [English summary](README.en.md)
 
@@ -36,66 +38,67 @@ Si usas Claude Code en un proyecto que crece, seguro te pasó:
 - **Un solo agente hace de todo.** Diseña, programa, revisa seguridad y escribe el texto de la tienda con el mismo criterio.
 - **La documentación se repite en tres lugares** y ninguno está al día.
 
-Timbre lo resuelve con una idea simple: **una recepción que piensa y especialistas que ejecutan, con una bóveda de notas como memoria compartida**.
+Timbre lo resuelve con una idea simple: **una asistente que hace el trabajo con todo el contexto en la cabeza, una bóveda de notas como memoria ordenada y especialistas que llama solo cuando conviene**.
 
 ## Cómo funciona
 
 ```mermaid
 flowchart LR
-    U([Tú]) --> T[Timbre<br/>recepción]
-    T -->|Nivel 0 y 1| T
-    T -->|Nivel 2| L[Lupa<br/>requisitos]
-    L --> P{Plan por área}
-    P --> PX[Pixelito<br/>frontend]
-    P --> TU[Tuerca<br/>backend]
-    P --> BA[Baúl<br/>base de datos]
-    PX & TU & BA --> R[Revisión:<br/>Candado · Pincelina · Bichito]
-    R --> C[Lupa cierra:<br/>notas y mapa]
-    C --> T
+    U([Tú]) --> T[Timbre<br/>entiende, hace, prueba y anota]
+    N[(notas/ en Obsidian<br/>docs/mapa/)] -.contexto.- T
+    T -.solo si conviene.-> E{{Especialistas}}
+    E --> E1[En paralelo:<br/>piezas independientes]
+    E --> E2[Ojos frescos:<br/>Candado revisa seguridad]
+    E --> E3[Investigar<br/>en la web o en muchos archivos]
+    E --> E4[Otra especialidad:<br/>marketing, textos, videos]
+    E --> E5[Diseño con Fable<br/>si tú lo apruebas]
+    E1 & E2 & E3 & E4 & E5 -.devuelven un resumen.-> T
     T --> U
-    N[(notas/ en Obsidian<br/>docs/mapa/)] -.contexto.- T & L & PX & TU & BA
 ```
 
-1. **Le hablas solo a Timbre.** Corre en tu sesión principal con el modelo más capaz y esfuerzo alto, porque es la que analiza y decide.
-2. **Ella clasifica el pedido en tres niveles:**
+1. **Le hablas solo a Timbre.** Corre en tu sesión principal con el modelo más capaz y esfuerzo alto. Ella hace el trabajo: no pasa tu pedido de mano en mano.
+2. **Ella clasifica el pedido en tres niveles.** El nivel no decide cuántos agentes llama, decide cuánto cuidado pone:
 
-   | Nivel | Cuándo | Quién trabaja |
+   | Nivel | Cuándo | Cómo trabaja |
    |---|---|---|
-   | **0 · Directo** | Una pregunta que las notas responden, o un cambio de una línea | Solo Timbre |
-   | **1 · Rápido** | Un error con causa clara, un texto, un estilo (hasta unos 3 archivos) | Timbre directo; un agente solo si es largo o de otra especialidad |
-   | **2 · Completo** | Una función nueva, cambios en la base de datos, login, pagos, producción o algo que cruza varias áreas | El equipo, con tarjeta, plan y revisión cruzada |
+   | **0 · Directo** | Una pregunta que las notas responden, o un cambio de una línea | Timbre, directo |
+   | **1 · Rápido** | Un error con causa clara, un texto, un estilo (hasta unos 3 archivos) | Timbre, directo; Candado revisa si hay datos de usuarios o dinero |
+   | **2 · Grande o riesgosa** | Una función nueva, cambios en la base de datos, login, pagos, producción o algo que cruza varias áreas | Timbre, con más cuidado: abre una tarjeta, escribe requisitos y plan, **te pide el visto bueno cuando toca**, prueba y anota |
 
-3. **A cada agente le arma un paquete de contexto:**
-   - la tarjeta de la tarea;
-   - qué hacer y qué NO hacer;
-   - 3 o 4 notas exactas;
-   - los archivos a tocar;
-   - las reglas que aplican;
-   - qué debe entregar.
+3. **Delega solo en estos casos:**
+   - **piezas independientes en paralelo** (por ejemplo, la API y la app con un contrato fijo);
+   - **una revisión con ojos frescos:** Candado revisa seguridad con el código, no con las conclusiones de Timbre;
+   - **investigar en la web o en muchos archivos** sin llenar el contexto;
+   - **otra especialidad:** marketing, textos o videos (Bocina, Plumita, Claqueta);
+   - **diseño con Fable**, si tú lo apruebas.
 
-   El agente lee solo eso. No carga tu `CLAUDE.md` (`omitClaudeMd: true`) y tiene un tope de turnos.
-4. **Nadie adivina.** Si a un agente le falta un requisito, se detiene y se lo pide a Timbre. Ella lo busca en las notas y, si no está, te pregunta a ti. Tu respuesta queda guardada para que no te lo vuelvan a preguntar.
-5. **La conversación del equipo queda en una tarjeta** (`notas/equipo/AAAA-MM-DD-tarea.md`) con mensajes cortos tipo chat. Cada agente tiene su color e ícono en Obsidian, y hay una **Sala del equipo** animada para verlos «hablar».
-6. **Al cerrar, cada cosa se anota en un solo lugar:**
+   Nunca «por si acaso» ni para que alguien opine.
+4. **Cuando delega, lo hace bien:** el encargo va completo (qué hacer, archivos, reglas y qué entregar), un commit por cada parte terminada, un tope de turnos realista, y si un agente se queda sin turnos se reanuda con lo pendiente. Timbre revisa lo entregado antes de dártelo por hecho. El agente no carga tu `CLAUDE.md` (`omitClaudeMd: true`): todo lo que necesita va en el encargo.
+5. **Nadie adivina.** Si falta un requisito, Timbre lo busca en las notas y, si no está, te pregunta a ti. Tu respuesta queda guardada para que no te lo vuelvan a preguntar.
+6. **En las tareas grandes queda una tarjeta** (`notas/equipo/AAAA-MM-DD-tarea.md`) con requisitos, plan y lo hecho. Si delegó, cada agente habla ahí con su color e ícono en Obsidian, y hay una **Sala del equipo** animada para verlos «hablar».
+7. **Al terminar, cada cosa se anota en un solo lugar:**
    - el detalle técnico, en la ficha del área (`docs/mapa/`);
    - la decisión, en una línea en `notas/decisiones.md`;
    - lo global, en `AGENTS.md`.
 
    Así las notas mejoran con cada tarea en vez de pudrirse.
+8. **Cuida tu cuota.** Cuando la sesión se acerca a unos 200.000 tokens de contexto, antes de un cambio grande o de un pedido sin relación, Timbre deja un traspaso corto y te pide seguir en una sesión nueva: cada mensaje vuelve a leer todo el contexto y una sesión larga gasta mucho más.
 
-## El equipo
+## Los especialistas
+
+Son opcionales: Timbre los llama solo cuando conviene (ver arriba). Lupa sigue disponible si pides requisitos o documentación, Bichito para pruebas grandes y Pincelina para revisar una pantalla nueva.
 
 | Personaje | id | Qué hace | Modelo · esfuerzo · turnos |
 |---|---|---|---|
-| 🛎️ **Timbre** | `recepcion` | Recepción: clasifica, arma paquetes, coordina, resume | el más capaz · high (tu sesión) |
-| 🔍 **Lupa** | `analista-funcional` | Requisitos, criterios de aceptación, huecos de análisis; mantiene notas y mapa | sonnet · medium · 12 |
+| 🛎️ **Timbre** | `recepcion` | Asistente: entiende, hace, prueba, anota y decide cuándo llamar a alguien | el más capaz · high (tu sesión) |
+| 🔍 **Lupa** | `analista-funcional` | Requisitos, criterios de aceptación, huecos de análisis; notas y mapa si lo pides | sonnet · medium · 12 |
 | 🎨 **Pincelina** | `ux-ui` | Flujos, pantallas y estados antes de programar; revisa que se vea como se definió | sonnet · medium · 12 (**fable** si tú lo apruebas) |
 | 📱 **Pixelito** | `frontend` | Pantallas, componentes, navegación, estado del cliente | sonnet · medium · 25 |
 | 🔩 **Tuerca** | `backend` | API, servicios, validaciones, reglas de negocio, integraciones | opus · medium · 25 |
 | 🗄️ **Baúl** | `bbdd` | Esquema, migraciones, índices, consultas | sonnet · medium · 15 |
 | 🔌 **Enchufe** | `servidores` | Despliegue, CI/CD, variables, logs, respaldos, costos | haiku · medium · 12 |
-| 🔒 **Candado** | `seguridad` | Revisa datos de usuarios, login, permisos, pagos, archivos (no edita código) | opus · medium · 10 |
-| 🐞 **Bichito** | `qa` | Pruebas contra los criterios, casos borde, errores reportados | sonnet · medium · 20 |
+| 🔒 **Candado** | `seguridad` | Revisión con ojos frescos: datos de usuarios, login, permisos, pagos, archivos (no edita código) | opus · medium · 10 |
+| 🐞 **Bichito** | `qa` | Pruebas grandes contra los criterios, casos borde, errores reportados | sonnet · medium · 20 |
 | 📣 **Bocina** | `marketing` | Público, competencia, precios, lanzamiento, métricas, briefs | sonnet · medium · 15 |
 | 🎬 **Claqueta** | `videos` | Guiones, storyboards, textos en pantalla | haiku · medium · 8 |
 | ✒️ **Plumita** | `copywriter` | Textos de tiendas de apps, redes, correos, notificaciones | sonnet · medium · 8 |
@@ -171,7 +174,7 @@ Los agentes las usan solo si están instaladas. Detalles, extras y qué agente u
 1. Instala (opción A o B), cierra y vuelve a abrir Claude Code.
 2. Escribe «Hola Timbre» y acepta armar el mapa. Te propone las áreas de tu proyecto (por ejemplo «Cuenta y sesión», «Pagos», «Búsqueda»): confírmalas.
 3. Dile 3 a 5 reglas que ya tengas claras: «Anota esta regla: los precios van sin decimales». Quedan en `notas/decisiones.md`.
-4. Pídele algo de verdad. Por ejemplo: «El botón de guardar del perfil no hace nada». Te dirá qué nivel eligió y quién trabaja.
+4. Pídele algo de verdad. Por ejemplo: «El botón de guardar del perfil no hace nada». Te dirá qué nivel eligió y lo hará ella.
 5. Opcional: abre `notas/` como bóveda en Obsidian y activa el fragmento CSS `equipo-timbre` (Ajustes › Apariencia › Fragmentos CSS) para ver las tarjetas con colores.
 
 ## Cómo hablarle a Timbre
@@ -181,8 +184,10 @@ Háblale normal, en español. Algunas órdenes útiles:
 | Quieres… | Dile |
 |---|---|
 | Un arreglo rápido | «El botón de guardar del perfil no responde» |
-| Una función nueva con todo el equipo | «Quiero que los usuarios puedan guardar favoritos» |
+| Una función nueva (tarea grande) | «Quiero que los usuarios puedan guardar favoritos» |
 | Forzar el nivel | «Hazlo como nivel 2» · «Esto es nivel 1, hazlo tú» |
+| Que delegue más | «Que Candado revise esto» · «Hazlo en paralelo con Tuerca y Pixelito» |
+| Seguir tras una sesión larga | «Hola Timbre, sigue con el traspaso de hoy» |
 | Consultar algo ya decidido | «¿Qué decidimos sobre el plan gratis?» |
 | Registrar una regla | «Anota esta regla: los precios se muestran sin decimales» |
 | Solo un especialista | «Pásale a Candado el login para que lo revise» · «Que Bocina me arme el brief del lanzamiento» |
@@ -198,7 +203,7 @@ Si un agente tiene dudas, Timbre te las junta en **un solo mensaje** (máximo 3 
 |---|---|
 | `/timbre:instalar` | Copia las plantillas a tu proyecto sin pisar nada. Una vez por proyecto. |
 | `/timbre:armar-mapa [área]` | Recorre el proyecto y llena `AGENTS.md`, `docs/mapa/` y `notas/equipo/00-mapa.md`. Con un área, solo esa ficha. |
-| `/timbre:nueva-tarea <nombre>: <pedido>` | Crea la tarjeta de una tarea de nivel 2 con tu pedido como primer mensaje. |
+| `/timbre:nueva-tarea <nombre>: <pedido>` | Crea la tarjeta de una tarea grande (nivel 2) con tu pedido como primer mensaje. |
 | `/timbre:cerrar-tarea [tarjeta]` | Lista de cierre: cada cosa en un solo lugar, límites de tamaño, tarjeta cerrada. |
 | `/timbre:revisar-equipo` | Revisión semanal: tamaños, duplicados, fichas sin índice, tarjetas olvidadas. |
 
@@ -239,15 +244,16 @@ tu-proyecto/
         └── AAAA-MM-DD-tarea.md
 ```
 
-## Las 7 reglas que lo hacen barato
+## Las 8 reglas que lo hacen barato
 
 1. **Obsidian primero.** El mapa dice dónde está cada cosa. Nadie recorre carpetas a ciegas.
-2. **Paquete de contexto.** Cada agente lee solo lo que Timbre le pasa.
-3. **Dos búsquedas y pregunta.** Si no aparece en dos intentos, se pregunta en vez de seguir gastando.
-4. **Revisores solo cuando aplica.** Candado, si hay datos de usuarios o dinero; Baúl, si cambia el esquema.
-5. **Respuestas cortas.** Máximo 10 líneas a Timbre; el detalle va en la tarjeta.
+2. **Timbre hace el trabajo.** Un agente arranca de cero y parte el contexto; se llama solo cuando aporta algo que ella no puede.
+3. **Encargos completos.** Cuando delega, el agente lee solo lo que Timbre le pasa.
+4. **Dos búsquedas y pregunta.** Si no aparece en dos intentos, se pregunta en vez de seguir gastando.
+5. **Revisores solo cuando aplica.** Candado, si hay datos de usuarios o dinero.
 6. **Un solo lugar por cosa.** Nada se escribe tres veces.
 7. **Límites por tamaño.** `AGENTS.md` ≤ 18 KB porque se carga en cada sesión; cada ficha ≤ 40 KB.
+8. **Sesiones cortas.** Cerca de 200.000 tokens de contexto, Timbre deja un traspaso y seguimos en una sesión nueva.
 
 ## Personalizar
 
@@ -260,12 +266,12 @@ tu-proyecto/
 
 ## Guías
 
-- [Cómo funciona por dentro](guias/como-funciona.md): niveles, paquete de contexto, tarjeta, mensajes y cierre.
+- [Cómo funciona por dentro](guias/como-funciona.md): niveles, cuándo delega, cómo delega, tarjeta, traspaso y cierre.
 - [Personalizar](guias/personalizar.md): modelos, nombres, idioma, límites y stack.
 - [Skills recomendadas](guias/skills-recomendadas.md): diseño, documentos y extras oficiales, con sus comandos.
 - [Crear un agente](guias/crear-un-agente.md): la anatomía de un agente, paso a paso.
 - [Preguntas frecuentes](guias/preguntas-frecuentes.md).
-- [Ejemplo completo de una tarea de nivel 2](ejemplos/tarjeta-nivel-2.md).
+- [Ejemplo completo de una tarea de nivel 2](ejemplos/tarjeta-nivel-2.md): Timbre la hace y delega solo una pieza en paralelo y una revisión de seguridad.
 
 ## Contribuir
 

@@ -1,7 +1,7 @@
 # Tarea: <nombre>
 
-**Nivel:** 1 | 2
-**Estado:** análisis | plan | revisión | implementación | pruebas | cerrada
+**Nivel:** 2
+**Estado:** entender | plan | implementación | pruebas | cerrada
 
 ## Conversación
 
@@ -10,7 +10,7 @@
 
 ## Requisitos y criterios de aceptación
 
-## Planes
+## Plan
 
 ## Hecho
 

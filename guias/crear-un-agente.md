@@ -40,7 +40,7 @@ Lo más rápido es copiar `agents/qa.md` o `agents/backend.md` y cambiar las sec
 
 ## 3. Conectarlo al equipo
 
-- Agrega una fila en la tabla «El equipo y su modelo» de `.claude/equipo.md`. Si revisa trabajo de otros, agrégalo también en «Revisión cruzada, solo donde aplica».
+- Agrega una fila en la tabla «El equipo y su modelo» de `.claude/equipo.md`. Si revisa trabajo de otros, agrégalo también en «Cuándo delegar» (revisión con ojos frescos). Recuerda: un agente nuevo es opcional, Timbre lo llama solo cuando conviene.
 - Agrega su color e ícono en `notas/obsidian/equipo-timbre.css`. Los íconos son de [Lucide](https://lucide.dev):
 
   ```css

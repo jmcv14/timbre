@@ -1,6 +1,6 @@
 # Mapa para agentes
 
-Léelo antes de tocar el proyecto. Para cada tema dice qué leer, y **solo eso**. Si todavía tiene campos `<por completar>`, pídele a Timbre: «arma el mapa» (lo hace Lupa una sola vez) o usa `/timbre:armar-mapa`.
+Léelo antes de tocar el proyecto. Para cada tema dice qué leer, y **solo eso**. Si todavía tiene campos `<por completar>`, pídele a Timbre: «arma el mapa» (lo hace ella una sola vez, o Lupa si el proyecto es grande) o usa `/timbre:armar-mapa`.
 
 ## Cómo leer sin gastar de más
 
