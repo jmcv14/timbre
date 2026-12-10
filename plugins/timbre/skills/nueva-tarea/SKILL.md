@@ -23,3 +23,7 @@ argument-hint: "<nombre corto de la tarea>: <pedido del usuario>"
 4. Responde con la ruta de la tarjeta y el siguiente paso del flujo: Lupa escribe requisitos y criterios.
 
 Estructura mínima (si falta la plantilla): `# Tarea: <nombre>`, **Nivel**, **Estado**, y las secciones `## Conversación`, `## Requisitos y criterios de aceptación`, `## Planes`, `## Hecho`, `## Para las notas`, `## Pendiente y riesgos`.
+
+## Reglas
+
+- Habla siempre en español, también en los mensajes cortos mientras trabajas.

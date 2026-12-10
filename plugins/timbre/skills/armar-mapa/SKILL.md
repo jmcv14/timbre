@@ -34,6 +34,7 @@ Si te pasan un área como argumento, arma o actualiza solo esa ficha y su fila e
 
 ## Reglas
 
+- Habla siempre en español, también en los mensajes cortos mientras trabajas.
 - Nunca inventes reglas de negocio ni decisiones: si no las viste escritas, pregúntalas o déjalas como `<por completar>`.
 - Nada de secretos, llaves, contraseñas ni datos personales en las fichas o las notas.
 - No hagas commit ni push.

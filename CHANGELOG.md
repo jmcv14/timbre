@@ -4,6 +4,11 @@ Formato: lo más reciente arriba. Cada versión dice qué cambió para quien usa
 
 ## Sin publicar
 
+## 1.2.1 · ajustes tras la primera prueba real
+
+- README: qué hace cada comando y cómo instalar desde la app de escritorio (el primer comando abre una ventana y ya instala).
+- Las skills hablan siempre en español, también en los mensajes de avance.
+
 ## 1.2.0 · más fácil de empezar
 
 - «Empieza en 1 minuto» al inicio del README: tres comandos, cerrar y abrir Claude Code, y escribir «Hola Timbre».

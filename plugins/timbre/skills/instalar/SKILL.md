@@ -56,6 +56,7 @@ Destino: la carpeta que te pasen como argumento o, si no hay argumento, la carpe
 
 ## Reglas
 
+- Habla siempre en español, también en los mensajes cortos mientras trabajas.
 - No inventes contenido del proyecto en las plantillas: los campos `<entre ángulos>` los llena `/timbre:armar-mapa` o el usuario.
 - No hagas commit ni push.
 - No uses el navegador ni controles el PC.

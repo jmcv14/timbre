@@ -8,13 +8,16 @@ Está hecho para gastar pocos tokens, no repetir preguntas y no perder decisione
 
 ## Empieza en 1 minuto
 
-Abre Claude Code en la carpeta de tu proyecto y escribe estos tres comandos, uno por uno:
+Abre Claude Code en la carpeta de tu proyecto y escribe estos comandos, uno por uno:
 
 ```text
 /plugin marketplace add jmcv14/timbre
 /plugin install timbre@timbre
 /timbre:instalar
 ```
+
+- El primero agrega la «tienda» de Timbre; el segundo instala el plugin desde ahí; el tercero copia las plantillas a tu proyecto.
+- **En la app de escritorio de Claude** el primer comando abre una ventana: dale «Agregar» y el plugin queda instalado. Sáltate el segundo y sigue con `/timbre:instalar`.
 
 Luego **cierra Claude Code, ábrelo otra vez en la misma carpeta y escribe «Hola Timbre»**. Ella se presenta y te ofrece armar el mapa de tu proyecto (se hace una sola vez). Desde ahí le pides todo en español normal.
 

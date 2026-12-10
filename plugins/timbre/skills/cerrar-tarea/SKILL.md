@@ -26,3 +26,7 @@ Cada cosa se anota en **un solo lugar**. Recorre esta lista en orden y salta lo 
 6. **Cierra tu respuesta** con `Mapa: actualizado (qué cambió)` o `Mapa: sin cambios`.
 
 Nunca escribas en las notas secretos, llaves, contraseñas ni datos personales.
+
+## Reglas
+
+- Habla siempre en español, también en los mensajes cortos mientras trabajas.
