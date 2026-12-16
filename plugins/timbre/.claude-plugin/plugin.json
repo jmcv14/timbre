@@ -1,6 +1,6 @@
 {
   "name": "timbre",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Timbre, una asistente en español para Claude Code: hace el trabajo ella misma, con notas en Obsidian, mapa por fichas y ahorro de tokens, y llama a especialistas (requisitos, UX, frontend, backend, base de datos, servidores, seguridad, QA, marketing, videos y textos) solo cuando conviene.",
   "author": { "name": "Comunidad Timbre" },
   "license": "MIT",

@@ -4,6 +4,12 @@ Formato: lo más reciente arriba. Cada versión dice qué cambió para quien usa
 
 ## Sin publicar
 
+## 2.1.0 · lista probada para publicar en las tiendas
+
+- **Nueva skill `publicar-app`:** lo aprendido publicando una app real (React Native con Expo) que pasó la revisión de Google Play y App Store a la primera. Cubre la revisión como parte del calendario, cuentas de desarrollador, permisos de Android que agregan las librerías, textos de permisos y manifiesto de privacidad en iOS, notificaciones push en los dos sistemas, acceso con Google y Apple, compras dentro de la app, capturas, eliminación de cuenta, versiones y OTA con EAS, y la prueba final antes de enviar.
+- **Timbre la consulta antes de recomendar** algo sobre las tiendas. Si la pregunta no está en la lista, lo dice y lo verifica en la documentación oficial en vez de suponer.
+- Para tenerla: actualiza el plugin. Si instalaste con los scripts, vuelve a correrlos (no pisan tus archivos) y copia la línea nueva de «Cómo está organizado el proyecto» de `plugins/timbre/plantilla/claude/equipo.md` a tu `.claude/equipo.md`.
+
 ## 2.0.0 · Timbre hace el trabajo; los especialistas, solo cuando conviene
 
 **Qué cambió, en simple.** Antes, una tarea grande (nivel 2) obligaba a un recorrido fijo: Lupa analizaba, cada área hacía su plan, había una revisión cruzada (Candado, Pincelina, Bichito) y Lupa cerraba. En uso real eso salía caro: cada agente arranca de cero y en cada pase se perdía un poco de contexto, a veces dos agentes repetían trabajo, y los agentes se quedaban sin turnos a mitad de tarea y había que reanudarlos. Ahora:

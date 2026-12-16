@@ -206,6 +206,7 @@ Si un agente tiene dudas, Timbre te las junta en **un solo mensaje** (máximo 3 
 | `/timbre:nueva-tarea <nombre>: <pedido>` | Crea la tarjeta de una tarea grande (nivel 2) con tu pedido como primer mensaje. |
 | `/timbre:cerrar-tarea [tarjeta]` | Lista de cierre: cada cosa en un solo lugar, límites de tamaño, tarjeta cerrada. |
 | `/timbre:revisar-equipo` | Revisión semanal: tamaños, duplicados, fichas sin índice, tarjetas olvidadas. |
+| `/timbre:publicar-app [tema]` | Lista probada para publicar en Google Play y App Store: revisión en el calendario, cuentas, permisos, push, compras, capturas, OTA y prueba final. Timbre la usa sola cuando le preguntas por las tiendas. |
 
 Con la opción B, los mismos comandos van sin prefijo: `/armar-mapa`, `/cerrar-tarea`…
 

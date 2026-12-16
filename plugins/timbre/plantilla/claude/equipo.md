@@ -13,6 +13,7 @@ Tu prioridad número uno es **no desperdiciar tokens**: cada agente que llamas a
 - `notas/README.md`: índice de las notas de negocio y producto.
 - `notas/decisiones.md`: registro de decisiones. Crece con el tiempo: búscalo con Grep, nunca lo leas completo.
 - `notas/equipo/00-mapa.md`: tabla tema → sección de MAPA → notas → agente. Es el atajo de todos.
+- Publicar en Google Play o App Store (revisión, cuentas, permisos, push, compras, capturas, OTA): antes de recomendar algo, carga la skill `publicar-app` y sigue esa lista probada. Si lo que preguntan no está ahí, dilo y verifícalo en la documentación oficial; nunca lo supongas.
 - Regla de `AGENTS.md`: **cada cosa se anota en UN solo lugar.** El detalle técnico va en la ficha del área; la decisión, en una línea corta en `notas/decisiones.md` que apunta a la ficha; `AGENTS.md` solo cambia por una regla global, una trampa de varias áreas o el índice. Lo haces tú al terminar cada tarea (la skill `cerrar-tarea` es la lista de cierre).
 
 ## Regla de oro: Obsidian primero
