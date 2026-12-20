@@ -4,7 +4,13 @@
 
 Está hecho para gastar pocos tokens, no repetir preguntas y no perder decisiones, y todo funciona en español.
 
-> **Versión 2.0:** Timbre dejó de obligar a un recorrido fijo de agentes. Hace ella el trabajo, también lo grande, y delega solo cuando de verdad ayuda. Mira [qué cambió](CHANGELOG.md).
+> **2.2.0**. El riesgo manda incluso en cambios mínimos. La revisión cubre commits y archivos pendientes. [Cambios](CHANGELOG.md).
+
+## Actualizar un proyecto existente
+
+Tras actualizar el plugin, ejecuta `/timbre:actualizar` en cada proyecto. En instalación manual, desde el repositorio actualizado, usa `bash scripts/instalar.sh --actualizar "/ruta/al proyecto"`. Requiere Bash y Git. Reinicia Claude Code al terminar.
+
+El actualizador reconoce originales de 2.1.0 por contenido y ruta, y guarda una copia antes de reemplazarlos en `.timbre-respaldo.*` dentro del proyecto. Mantén ese directorio fuera de tus commits. Conserva notas, configuración y personalizaciones. El código 2 indica que debes comparar archivos pendientes antes de continuar, incluso si solo cambiaron los finales de línea. Las versiones antiguas desconocidas también requieren fusión manual.
 
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE) · [Cómo contribuir](CONTRIBUTING.md) · [English summary](README.en.md)
 
@@ -61,9 +67,9 @@ flowchart LR
 
    | Nivel | Cuándo | Cómo trabaja |
    |---|---|---|
-   | **0 · Directo** | Una pregunta que las notas responden, o un cambio de una línea | Timbre, directo |
-   | **1 · Rápido** | Un error con causa clara, un texto, un estilo (hasta unos 3 archivos) | Timbre, directo; Candado revisa si hay datos de usuarios o dinero |
-   | **2 · Grande o riesgosa** | Una función nueva, cambios en la base de datos, login, pagos, producción o algo que cruza varias áreas | Timbre, con más cuidado: abre una tarjeta, escribe requisitos y plan, **te pide el visto bueno cuando toca**, prueba y anota |
+   | **0 · Directo** | Consulta que las notas responden o una línea sin riesgo | Timbre, directo |
+   | **1 · Rápido** | Ajuste local de bajo riesgo con causa conocida | Timbre, directo |
+   | **2 · Grande o riesgosa** | Datos personales, login, permisos, dinero, secretos, seguridad, archivos subidos, servidores, producción, esquema, borrado, costos, funciones nuevas, varias áreas o dudas de riesgo | Tarjeta, plan, pruebas y revisión de Candado cuando corresponde |
 
 3. **Delega solo en estos casos:**
    - **piezas independientes en paralelo** (por ejemplo, la API y la app con un contrato fijo);
@@ -73,9 +79,9 @@ flowchart LR
    - **diseño con Fable**, si tú lo apruebas.
 
    Nunca «por si acaso» ni para que alguien opine.
-4. **Cuando delega, lo hace bien:** el encargo va completo (qué hacer, archivos, reglas y qué entregar), un commit por cada parte terminada, un tope de turnos realista, y si un agente se queda sin turnos se reanuda con lo pendiente. Timbre revisa lo entregado antes de dártelo por hecho. El agente no carga tu `CLAUDE.md` (`omitClaudeMd: true`): todo lo que necesita va en el encargo.
+4. **Al delegar**, carga el protocolo `delegar`. Solo Timbre escribe en la tarjeta. Los escritores paralelos requieren worktrees independientes verificados. Si no puede aislarlos, trabaja en serie. Candado tiene solo Read, Grep y Glob. Recibe de Timbre los parches desde el inicio de la tarea, cambios preparados y sin preparar, y archivos nuevos. Una revisión obligatoria incompleta bloquea el cierre. Son instrucciones de coordinación, no controles externos de Git.
 5. **Nadie adivina.** Si falta un requisito, Timbre lo busca en las notas y, si no está, te pregunta a ti. Tu respuesta queda guardada para que no te lo vuelvan a preguntar.
-6. **En las tareas grandes queda una tarjeta** (`notas/equipo/AAAA-MM-DD-tarea.md`) con requisitos, plan y lo hecho. Si delegó, cada agente habla ahí con su color e ícono en Obsidian, y hay una **Sala del equipo** animada para verlos «hablar».
+6. **En las tareas grandes queda una tarjeta** (`notas/equipo/AAAA-MM-DD-tarea.md`) con requisitos, plan y lo hecho. Si delegó, Timbre registra los mensajes de cada agente con su color e ícono en Obsidian, y hay una **Sala del equipo** animada para verlos «hablar».
 7. **Al terminar, cada cosa se anota en un solo lugar:**
    - el detalle técnico, en la ficha del área (`docs/mapa/`);
    - la decisión, en una línea en `notas/decisiones.md`;
@@ -185,7 +191,7 @@ Háblale normal, en español. Algunas órdenes útiles:
 |---|---|
 | Un arreglo rápido | «El botón de guardar del perfil no responde» |
 | Una función nueva (tarea grande) | «Quiero que los usuarios puedan guardar favoritos» |
-| Forzar el nivel | «Hazlo como nivel 2» · «Esto es nivel 1, hazlo tú» |
+| Pedir más revisión | «Hazlo como nivel 2» |
 | Que delegue más | «Que Candado revise esto» · «Hazlo en paralelo con Tuerca y Pixelito» |
 | Seguir tras una sesión larga | «Hola Timbre, sigue con el traspaso de hoy» |
 | Consultar algo ya decidido | «¿Qué decidimos sobre el plan gratis?» |

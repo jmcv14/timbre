@@ -17,8 +17,8 @@ Destino: la carpeta que te pasen como argumento o, si no hay argumento, la carpe
 
 ## Pasos
 
-1. **Revisa qué existe ya** en el destino: `CLAUDE.md`, `AGENTS.md`, `.claude/equipo.md`, `.claude/settings.json`, `docs/MAPA.md`, `docs/mapa/`, `notas/`. Nunca borres ni sobrescribas un archivo del usuario.
-2. **Copia** (solo si el destino no existe):
+1. Si tienes Bash, desde el directorio de esta skill ejecuta `bash ../../scripts/proyecto.sh plugin instalar "<destino absoluto>"`. Usa la ruta absoluta del script si estás en otro directorio. Si devuelve 2, explica qué se conservó y ofrece `/timbre:actualizar`. Si falla, detente y muestra el error. No hagas una segunda instalación.
+2. Solo cuando no haya Bash, usa la tabla siguiente. Conserva todos los archivos existentes y avisa de diferencias en equipo.md. No sigas enlaces simbólicos.
 
    | Desde `plantilla/` | Hacia el proyecto |
    |---|---|
@@ -32,9 +32,7 @@ Destino: la carpeta que te pasen como argumento o, si no hay argumento, la carpe
    | `notas/obsidian/equipo-timbre.css` | `notas/.obsidian/snippets/equipo-timbre.css` |
    | `sala-del-equipo.html` | `sala-del-equipo.html` |
 
-   **Excepción, actualizar a Timbre 2.0:** si `.claude/equipo.md` ya existe pero no contiene el título «Cómo delegar bien», es de una versión anterior (1.x). No lo reemplaces solo: cuéntale al usuario que la 2.0 cambió cómo trabaja Timbre (hace ella el trabajo y delega solo cuando conviene) y pregúntale si quiere actualizarlo. Con su sí, guarda el actual como `.claude/equipo.v1.md` (no se carga, queda de respaldo), copia el nuevo y avísale que si había personalizado algo (nombres, reglas propias del proyecto) lo recupere del respaldo. Si dice que no, déjalo igual.
-
-3. **CLAUDE.md:**
+3. **CLAUDE.md** (solo sin Bash):
    - Si no existe, copia `plantilla/CLAUDE.md`.
    - Si ya existe, no lo reemplaces: agrega al final solo las líneas que falten, `@AGENTS.md` y `@.claude/equipo.md`, cada una en su propia línea.
 4. **Si `AGENTS.md` ya existía:** no lo toques. Dile al usuario que su `AGENTS.md` actual se queda como está y que la plantilla de referencia quedó en `<carpeta base>/../../plantilla/AGENTS.md`. Ofrécele fusionarlas después, con su visto bueno.

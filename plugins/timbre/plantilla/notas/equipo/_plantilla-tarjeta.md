@@ -1,7 +1,10 @@
 # Tarea: <nombre>
 
 **Nivel:** 2
-**Estado:** entender | plan | implementación | pruebas | cerrada
+**Estado:** entender | plan | implementación | pruebas | bloqueada | cerrada
+**BASE_SHA:** <inicio>
+**Cambios previos:** <rutas>
+**Revisión:** <alcance, HEAD y dictamen si aplica>
 
 ## Conversación
 

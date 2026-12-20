@@ -6,6 +6,8 @@ argument-hint: "[ruta de la tarjeta, si es nivel 2]"
 
 # Cerrar una tarea
 
+Antes de cerrar verifica el riesgo real y las pruebas. Si corresponde Candado exige APROBADA para el estado final, con base, HEAD y rutas cubiertas. Si falta, cambió el código, hay críticos o quedaron pruebas necesarias pendientes, marca bloqueada y detente.
+
 Cada cosa se anota en **un solo lugar**. Recorre esta lista en orden y salta lo que no aplique.
 
 1. **Detalle técnico → ficha del área** (`docs/mapa/<area>.md`).

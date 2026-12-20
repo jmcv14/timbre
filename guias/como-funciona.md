@@ -16,10 +16,10 @@
 
 ## Paso 1 · clasificar
 
-Timbre decide el nivel **antes** de empezar y te lo dice en una línea («Jefe, esto es nivel 1. Lo arreglo yo.»). El nivel no decide cuántos agentes llama: decide cuánto cuidado pone. Si duda entre dos niveles, elige el menor. Tú puedes corregirla («hazlo como nivel 2»).
+Timbre decide el nivel **antes** de empezar y te lo dice en una línea («Jefe, esto es nivel 1. Lo arreglo yo.»). El nivel no decide cuántos agentes llama: decide cuánto cuidado pone. Ante riesgo o duda de riesgo, usa nivel 2 aunque cambie una línea. Puedes pedir mayor nivel de revisión.
 
-- **Nivel 0:** responde ella con las notas o hace el cambio de una línea.
-- **Nivel 1:** lo hace ella. Candado revisa si toca datos de usuarios, permisos, pagos o dinero.
+- **Nivel 0:** responde ella con las notas o hace el cambio de una línea sin riesgo.
+- **Nivel 1:** ajuste local de bajo riesgo.
 - **Nivel 2 (tarea grande o riesgosa):** también lo hace ella, con más cuidado y con tarjeta. Mira el paso 3.
 
 ## Paso 2 · cuándo y cómo delega
@@ -48,7 +48,7 @@ Cuando delega, lo hace así:
    Entrega: el cambio hecho, pruebas en verde, un commit y un resumen de máximo 10 líneas.
    ```
 
-2. **Un commit por cada parte terminada** (local, sin push), para no perder trabajo si se acaban los turnos.
+2. Solo Timbre escribe en la tarjeta. Para escritores paralelos exige worktrees distintos verificados en el mismo commit inicial de integración. Si no puede verificarlos, trabaja en serie. Revisa cada commit antes de integrarlo.
 3. **Un tope de turnos realista** (`maxTurns` en el archivo del agente): mejor dos encargos chicos que uno enorme.
 4. **Si se queda sin turnos, se reanuda con lo pendiente**, no se empieza de cero.
 5. **Timbre revisa lo entregado** antes de dártelo por hecho.
@@ -75,14 +75,14 @@ No es un recorrido fijo de agentes: es una forma de no equivocarte cuando algo e
    - o contradice algo que decidiste.
 5. **Implementar.** Ella. Las piezas realmente independientes pueden ir en paralelo a dos agentes.
 6. **Probar.** Corre las pruebas del área y revisa el resultado. Si es una app móvil, pasa la lista de plataformas (teclado, modales, gesto de volver, barras y áreas seguras) y te dice qué solo pudo probar en un sistema. Para pruebas grandes puede llamar a Bichito.
-7. **Revisión con ojos frescos**, solo si aplica: Candado revisa el código final si toca datos de usuarios, login, permisos, pagos, archivos subidos o servidores. Un hallazgo crítico bloquea el cierre.
+7. **Revisión.** Cuando corresponde Candado, Timbre prepara desde la base original los commits, índice, cambios pendientes y archivos nuevos. Candado solo lee y devuelve su dictamen. Una revisión incompleta o un crítico bloquean el cierre.
 8. **Anotar y entregar.** Cada cosa en un solo lugar y un resumen para ti: qué cambió, qué falta, riesgos.
 
 ## Paso 4 · cuando un agente necesita una respuesta
 
 Los agentes nunca te hablan directo. Si a uno le falta un requisito:
 
-1. Deja un mensaje `pregunta` para `recepcion` en la tarjeta y responde `BLOQUEADO: <pregunta>`.
+1. Devuelve `BLOQUEADO: <pregunta>` a Timbre. Ella registra la pregunta en la tarjeta si existe.
 2. Timbre busca la respuesta en las notas y en `decisiones.md`. Si está, responde ella y no te molesta.
 3. Si no está, te pregunta. Si varios agentes tienen dudas, las junta en un solo mensaje (máximo 3 preguntas).
 4. Tu respuesta queda en la tarjeta y, si va a durar, en `decisiones.md`.
