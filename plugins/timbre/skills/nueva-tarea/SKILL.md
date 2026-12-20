@@ -12,8 +12,8 @@ argument-hint: "<nombre corto de la tarea>: <pedido del usuario>"
    - Si ya existe, agrega `-2`.
 2. Contenido: copia `notas/equipo/_plantilla-tarjeta.md`.
    - Si no existe en el proyecto, usa la estructura de abajo.
-   - Pon **Nivel:** 2 y **Estado:** entender.
-3. Primer mensaje en **Conversación**, con las palabras del usuario tal cual:
+   - Registra la BASE_SHA original y las rutas con cambios previos, o indica que falta base. Pon **Nivel:** 2 y **Estado:** entender.
+3. Primer mensaje en **Conversación**, con el pedido sin secretos ni datos personales:
 
    ```
    > [!usuario] para recepcion · AAAA-MM-DD HH:MM · pedido

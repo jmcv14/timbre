@@ -4,6 +4,13 @@ Formato: lo más reciente arriba. Cada versión dice qué cambió para quien usa
 
 ## Sin publicar
 
+## 2.2.0 · revisión y actualización de proyectos
+
+- El riesgo prevalece sobre el tamaño. Candado recibe evidencia desde el inicio y solo puede leer. Una revisión requerida incompleta bloquea el cierre.
+- Solo Timbre actualiza las tarjetas. Escrituras en paralelo con worktrees verificados o ejecución en serie.
+- El protocolo de delegación se carga bajo demanda. Usa `/timbre:actualizar` o el instalador manual con `--actualizar` para migrar las copias originales con respaldo.
+- Pruebas locales con `bash scripts/pruebas-timbre.sh`.
+
 ## 2.1.0 · lista probada para publicar en las tiendas
 
 - **Nueva skill `publicar-app`:** lo aprendido publicando una app real (React Native con Expo) que pasó la revisión de Google Play y App Store a la primera. Cubre la revisión como parte del calendario, cuentas de desarrollador, permisos de Android que agregan las librerías, textos de permisos y manifiesto de privacidad en iOS, notificaciones push en los dos sistemas, acceso con Google y Apple, compras dentro de la app, capturas, eliminación de cuenta, versiones y OTA con EAS, y la prueba final antes de enviar.
